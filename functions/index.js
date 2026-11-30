@@ -1,9 +1,9 @@
 // Cloudflare Pages Function: receives the site's form POSTs (quote, feedback,
-// product-search-miss) that used to go to Netlify Forms, and forwards them to
+// product-search-miss, checklist, supplier) that used to go to Netlify Forms, and forwards them to
 // the Make webhook. GET requests to "/" are not handled here and fall through
 // to the static homepage.
 const HOOK = "https://hook.eu1.make.com/t8a2ppbsqv4qedatlk2f3qw8qy2xan86";
-const FORMS = new Set(["quote", "feedback", "product-search-miss", "checklist"]);
+const FORMS = new Set(["quote", "feedback", "product-search-miss", "checklist", "supplier"]);
 
 export async function onRequestPost({ request }) {
   try {
