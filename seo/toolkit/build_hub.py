@@ -35,7 +35,7 @@ SEC = [
  ]),
  ("Costs, duty and customs", "Work out duty, compare terms and see the real cost of an order.", [
   card("globe", "Import duty checker", "Trade agreements, extra tariffs and import tax for goods from India, by country.", "/import-duty-checker/", "Popular"),
-  card("tag", "HS code finder", "Six-digit HS codes for spices, rice, leather goods, textiles, rugs and handicrafts.", "/hs-code-finder-india/"),
+  card("tag", "HS code finder", "Search 1,700+ HS codes for food, spices, herbs, leather, textiles, clothing, rugs and handicrafts.", "/hs-code-finder-india/"),
   card("calc", "Landed cost calculator", "Supplier price plus freight, insurance, duty, import tax and local charges: the real cost of one unit.", "/free-tools/"),
   card("swap", "EXW vs FOB vs CIF vs DDP", "What each Incoterm includes, what you still pay, and the total landed cost.", "/incoterms-cost-comparison/"),
   card("scale", "Supplier quote comparison", "Put up to three quotes on the same basis and find the real cheapest supplier.", "/supplier-quote-comparison/"),
