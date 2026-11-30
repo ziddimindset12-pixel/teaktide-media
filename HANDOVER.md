@@ -35,3 +35,16 @@ Check on a phone width (390px) and desktop before pushing. Verify live pages wit
 - White theme for site and images; green theme only for videos. India maps show the full official boundary.
 - No LinkedIn links. Rate card PDF is never public.
 - Pace: 5–7 new pages a week, each with unique, real content (no copy-paste country pages).
+
+## Added 1 Dec 2026
+- **Supplier Registration** `/supplier-registration/` (noindex, not in sitemap; in desktop + mobile menu and footer). Builder `seo/toolkit/build_sr.py`. Form name `supplier` (allowed in `functions/index.js`); the Make scenario 8727537 has a router: `form = supplier` → Sheet tab "Supplier Registrations", everything else → "Website Leads".
+- **www → non-www**: `functions/_middleware.js` (301).
+- **Buyer Toolkit** `/buyer-toolkit/` + 16 tools. Builders in `seo/toolkit/` (they write into `/home/claude/site3`, copy them to `/home/claude/tk`):
+  - `common.py` (page template = supplier-verification-checklist page), `tools_common.py` (tool page shell + CSS)
+  - `build_hub.py`, `build_pf.py` (/product-finder/), `build_epc.py` (/export-promotion-councils-india/)
+  - `t_duty.py`, `t_hs.py` (+ `build_hsdata.py`, `hs_extra.py`, `t_hs_list.py`; data `/assets/hs-codes.json` from `git clone https://github.com/datasets/harmonized-system` into `/home/claude/hsdata/hs`), `t_aql.py`, `t_crop.py`, `t_hol.py`, `t_time.py`, `t_docs.py`, `t_inco.py`, `t_quote.py`, `t_fair.py`
+  - `menu2.py` rewrites the "Buyer Toolkit" dropdown (desktop) and expandable item (mobile) on every page — run it after rebuilding pages.
+  - `toollinks.py` adds the "Free tools for this" block to guides/service pages (idempotent, marker `<!-- TOOLS -->`). Category pages get tools from `CTOOLS` in `assets/app.js`.
+- Header: menu button below 1180 px; compact language icon from 1180 px up.
+- Mobile menu order: … FAQ, Supplier Registration, Contact & quote (always last). Checklist is not in the mobile menu (footer + homepage banner only).
+- Monthly scheduled task "Teak & Tide toolkit data check (monthly)" (3rd of each month) re-checks duty/FTA/EUDR/fair/holiday facts.
