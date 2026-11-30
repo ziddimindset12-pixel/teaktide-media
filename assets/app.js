@@ -331,3 +331,15 @@ var TESTIMONIALS = [
   status.appendChild(document.createElement("br")); status.appendChild(a);
   var w = null; try { w = window.open(url, "_blank", "noopener"); } catch (err) {}
 });
+
+/* Buyer Toolkit dropdown: close when clicking outside or pressing Escape */
+(function () {
+  var dds = document.querySelectorAll("details.nav-dd");
+  if (!dds.length) return;
+  document.addEventListener("click", function (e) {
+    dds.forEach(function (d) { if (d.open && !d.contains(e.target)) d.open = false; });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") dds.forEach(function (d) { d.open = false; });
+  });
+})();
