@@ -61,7 +61,7 @@ nav.main a[aria-current="page"] { border-bottom-color: #c4924a; color: var(--tid
 .btn-ghost { background: transparent; color: var(--tide); border: 1px solid var(--tide); }
 .btn-ghost:hover { background: var(--tide); color: #fff; }
 .mobile-nav { display: none; }
-@media (max-width: 900px) {
+@media (max-width: 1099px) {
   nav.main, header .btn { display: none; }
   .menu-btn { display: inline-flex; }
   .mobile-nav { display: grid; background: var(--surface); border-bottom: 1px solid var(--gold-line); padding-block: 8px 16px; }
@@ -265,7 +265,7 @@ a.card .art, .card .art { margin-bottom: 6px; }
 .lang select { border: 0; background: transparent; padding: 8px 2px; font: 600 0.88rem var(--font-body); color: var(--tide); width: auto; max-width: 9.5rem; cursor: pointer; }
 .lang-note { position: fixed; z-index: 40; left: 50%; transform: translateX(-50%); top: calc(env(safe-area-inset-top, 0px) + 78px); background: var(--tide); color: #eef2ec; border: 1px solid #c4924a; border-radius: 8px; padding: 10px 14px; font-size: 0.9rem; max-width: min(92vw, 420px); box-shadow: 0 8px 22px rgba(12,51,38,0.25); }
 nav.main a, .btn, .brand .mark span { white-space: nowrap; }
-@media (min-width: 901px) and (max-width: 1180px) {
+@media (min-width: 1100px) {
   nav.main { gap: 14px; font-size: 0.9rem; }
   header .btn { padding: 10px 14px; }
   .lang { position: relative; width: 40px; height: 38px; padding: 0; justify-content: center; }
