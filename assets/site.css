@@ -452,7 +452,7 @@ button.pc-chip:hover, button.pc-chip:focus-visible { border-color: var(--teak); 
 .mobile-nav .m-dd-menu a { padding: 10px 0; border-bottom: 0; font-size: .95rem; }
 .mobile-nav .m-dd-menu a[aria-current="page"] { font-weight: 600; color: var(--tide); }
 header .lang { flex: none; }
-@media (min-width: 1180px) and (max-width: 1499px) { nav.main { gap: 12px; } header .wrap { gap: 14px; } }
+@media (min-width: 1180px) and (max-width: 1499px) { nav.main { gap: 11px; } header .wrap { gap: 12px; } header .btn { padding: 10px 11px; } }
 
 /* Homepage Buyer Toolkit block */
 .hk-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:18px}.hk-head h2{margin:6px 0}.hk-head p{margin:0;color:var(--muted)}
