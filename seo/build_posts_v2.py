@@ -24,6 +24,7 @@ def build(p):
            "datePublished": TODAY, "dateModified": TODAY, "mainEntityOfPage": url, "image": f"{BASE}/og-image.png",
            "author": {"@type": "Person", "name": "Ashu Dhakre", "jobTitle": "Founder, Teak & Tide Sourcing"},
            "publisher": {"@type": "Organization", "name": "Teak & Tide Sourcing", "logo": {"@type": "ImageObject", "url": f"{BASE}/logo.webp"}}}
+    h = re.sub(r'<script type="application/ld\+json">\{[^<]*?"@type": ?"BlogPosting"[^<]*?</script>', '', h)  # drop the template page's own BlogPosting so each post has only its own
     h = h.replace('</head>', '<script type="application/ld+json">' + json.dumps(art, ensure_ascii=False) + '</script></head>', 1)
     block = f'''<div data-view="{p["view"]}" class="on">
   <section class="page-head"><div class="wrap"><div class="crumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / {e(p["crumb"])}</div><span class="eyebrow">{e(p["eyebrow"])}</span><h1>{e(p["title"])}</h1><p>{e(p["sub"])}</p></div></section>
