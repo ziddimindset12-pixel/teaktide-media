@@ -471,3 +471,6 @@ header .lang { flex: none; }
   .lang svg { width: 18px; height: 18px; }
   .lang select { position: absolute; inset: 0; width: 100%; max-width: none; opacity: 0; }
 }
+
+/* Related buyer guides */
+.article .related-guides ul{display:block;columns:2;column-gap:28px}.related-guides li{margin:0 0 6px;break-inside:avoid}@media (max-width:600px){.article .related-guides ul{columns:1}}
