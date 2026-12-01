@@ -5,7 +5,7 @@ T = {"crop": ("/india-crop-calendar/", "Crop & harvest calendar"), "hs": ("/hs-c
      "time": ("/order-timeline-planner/", "Order timeline planner"), "inco": ("/incoterms-cost-comparison/", "EXW vs FOB vs CIF vs DDP"), "hol": ("/india-holiday-calendar/", "India holiday calendar 2027"),
      "fair": ("/trade-fair-calendar-2027/", "Trade fair calendar 2027"), "land": ("/free-tools/", "Landed cost calculator"), "pf": ("/product-finder/", "Product finder")}
 FOOD = ["crop", "hs", "docs", "duty"]; MAKE = ["aql", "hs", "quote", "time"]; CTRY = ["duty", "docs", "time", "inco"]; GEN = ["quote", "aql", "hol", "fair"]
-food_kw = ("spice", "turmeric", "cumin", "cardamom", "pepper", "basmati", "rice", "moringa", "ashwagandha", "cashew", "makhana", "best-products")
+food_kw = ("spice", "turmeric", "cumin", "cardamom", "pepper", "basmati", "rice", "moringa", "ashwagandha", "cashew", "makhana", "best-products", "psyllium", "chilli", "henna")
 make_kw = ("leather", "rug", "towel", "clothing", "jute", "incense", "brass", "wooden", "handicraft", "shoe")
 def pick(rel):
     if rel.startswith("blog/import-from-india-to-") or rel.startswith("sourcing-from-india-for-") or rel in ("blog/how-to-import-from-india-to-usa", "blog/us-tariffs-on-indian-goods", "blog/import-from-india-to-uk-zero-duty"): return CTRY
