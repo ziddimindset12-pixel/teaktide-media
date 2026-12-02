@@ -7,5 +7,12 @@ export async function onRequest(context) {
     url.protocol = "https:";
     return Response.redirect(url.toString(), 301);
   }
+  // Naver Search Advisor verification file: serve it directly at the .html path,
+  // because Cloudflare Pages would otherwise redirect *.html to the extensionless URL.
+  if (url.pathname === "/naver40c5574c6aae2ab4a0b50b41074f5161.html") {
+    return new Response("naver-site-verification: naver40c5574c6aae2ab4a0b50b41074f5161.html", {
+      headers: { "content-type": "text/html; charset=utf-8" },
+    });
+  }
   return context.next();
 }
