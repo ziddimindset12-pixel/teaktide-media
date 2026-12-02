@@ -22,14 +22,14 @@ def build(p):
     h = h.replace('window.PAGE_VIEW="blog-import-makhana"', f'window.PAGE_VIEW="{p["view"]}"')
     art = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"],
            "datePublished": TODAY, "dateModified": TODAY, "mainEntityOfPage": url, "image": f"{BASE}/og-image.png",
-           "author": {"@type": "Person", "name": "Ashu Dhakre", "jobTitle": "Founder, Teak & Tide Sourcing"},
+           "author": {"@type": "Person", "name": "Ashu Kumar Dhakre", "alternateName": ["Ashu Dhakre", "Ashu Kumar"], "jobTitle": "Founder, Teak & Tide Sourcing"},
            "publisher": {"@type": "Organization", "name": "Teak & Tide Sourcing", "logo": {"@type": "ImageObject", "url": f"{BASE}/logo.webp"}}}
     h = re.sub(r'<script type="application/ld\+json">\{[^<]*?"@type": ?"BlogPosting"[^<]*?</script>', '', h)  # drop the template page's own BlogPosting so each post has only its own
     h = h.replace('</head>', '<script type="application/ld+json">' + json.dumps(art, ensure_ascii=False) + '</script></head>', 1)
     block = f'''<div data-view="{p["view"]}" class="on">
   <section class="page-head"><div class="wrap"><div class="crumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / {e(p["crumb"])}</div><span class="eyebrow">{e(p["eyebrow"])}</span><h1>{e(p["title"])}</h1><p>{e(p["sub"])}</p></div></section>
   <section class="block"><div class="wrap article">
-    <p class="post-meta">{p["mins"]} MIN READ · {p["tag"]} · By Ashu Dhakre</p>
+    <p class="post-meta">{p["mins"]} MIN READ · {p["tag"]} · By Ashu Kumar Dhakre</p>
 {p["body"]}
     <div class="cta-inline"><strong>{e(p["cta_t"])}</strong><p>{e(p["cta_p"])}</p><div class="actions" style="margin-top:0"><a class="btn btn-green" href="{p["cat_href"]}">{e(p["cat_label"])}</a><a class="btn btn-ghost" href="{wa(p["wa_text"])}" target="_blank" rel="noopener">WhatsApp us</a></div></div>
   </div></section>

@@ -1,7 +1,7 @@
 import re, json, pathlib
 ROOT = pathlib.Path("/home/claude/site3")
 BASE = "https://teakandtidesourcing.com"
-AUTHOR = {"@type": "Person", "name": "Ashu Dhakre", "jobTitle": "Founder, Teak & Tide Sourcing", "url": "https://about.me/ashudhakre"}
+AUTHOR = {"@type": "Person", "name": "Ashu Kumar Dhakre", "alternateName": ["Ashu Dhakre", "Ashu Kumar"], "jobTitle": "Founder, Teak & Tide Sourcing", "url": "https://about.me/ashudhakre"}
 def esc(s): return s.replace("&", "&amp;")
 def make_page(path, view, title, desc, body_html, extra_ld=None, robots=None, extra_js="", cta=None):
     src = (ROOT/"supplier-verification-checklist/index.html").read_text()

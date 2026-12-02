@@ -8,7 +8,7 @@ TODAY = datetime.date.today().isoformat()
 e = lambda s: html.escape(s, quote=True)
 def wa(t): return 'https://wa.me/917042367845?text=' + urllib.parse.quote('Hello Teak & Tide, ' + t)
 strip = lambda s: html.unescape(re.sub('<[^>]+>', '', s)).strip()
-AUTH={"@type":"Person","name":"Ashu Dhakre","jobTitle":"Founder, Teak & Tide Sourcing","url":"https://about.me/ashudhakre","sameAs":["https://about.me/ashudhakre","https://www.quora.com/profile/Ashu-Dhakre","https://www.youtube.com/@teaktidesourcingagency"]}
+AUTH={"@type":"Person","name":"Ashu Kumar Dhakre", "alternateName": ["Ashu Dhakre", "Ashu Kumar"],"jobTitle":"Founder, Teak & Tide Sourcing","url":"https://about.me/ashudhakre","sameAs":["https://about.me/ashudhakre","https://www.quora.com/profile/Ashu-Dhakre","https://www.youtube.com/@teaktidesourcingagency"]}
 
 def build_page(p):
     url = f'{BASE}/{p["slug"]}/'
@@ -51,7 +51,7 @@ for p in P.PAGES: build_page(p)
 for b in P.BLOGS: BP.build(b)
 BP.add_cards(P.BLOGS)
 BP.add_sitemap([f'/{p["slug"]}/' for p in P.PAGES] + [f'/blog/{b["slug"]}/' for b in P.BLOGS])
-old='"author": {"@type": "Person", "name": "Ashu Dhakre", "jobTitle": "Founder, Teak & Tide Sourcing"}'
+old='"author": {"@type": "Person", "name": "Ashu Kumar Dhakre", "alternateName": ["Ashu Dhakre", "Ashu Kumar"], "jobTitle": "Founder, Teak & Tide Sourcing"}'
 for b in P.BLOGS:
     f=SITE/'blog'/b['slug']/'index.html'; s=f.read_text(); f.write_text(s.replace(old,'"author": '+json.dumps(AUTH,ensure_ascii=False)))
 

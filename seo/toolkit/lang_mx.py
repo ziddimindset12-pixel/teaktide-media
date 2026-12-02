@@ -11,7 +11,7 @@ qs = [
 body = f"""
   <section class="page-head"><div class="wrap"><div class="crumb"><a href="/es/">Agente de compras en la India</a> / Importar a México</div><span class="eyebrow">Guía para compradores · México</span><h1>Cómo importar de la India a México: Padrón, aranceles 2026, IVA y NOM</h1><p>Qué registros necesita una empresa mexicana, cuánto pagará de impuestos y qué normas debe cumplir la mercancía india.</p></div></section>
   <section class="block"><div class="wrap article">
-    <p class="meta">Por Ashu Dhakre</p>
+    <p class="meta">Por Ashu Kumar Dhakre</p>
     <p>México compra a la India hilados y telas de algodón, ropa y textiles para el hogar, especias, productos químicos, autopartes, artículos de piel y artesanías. La India no tiene un tratado de libre comercio con México, y en 2026 cambiaron los aranceles para los países sin tratado. Por eso conviene revisar el costo total antes de cerrar un pedido.</p>
 
     <h2>1. Registros que necesita en México</h2>

@@ -4,8 +4,8 @@ import posts_v7 as P
 import build_posts_v2 as BP
 SITE = pathlib.Path('/home/claude/site3')
 strip = lambda s: html.unescape(re.sub('<[^>]+>', '', s)).strip()
-AUTH = {"@type":"Person","name":"Ashu Dhakre","jobTitle":"Founder, Teak & Tide Sourcing","url":"https://about.me/ashudhakre","sameAs":["https://about.me/ashudhakre","https://www.quora.com/profile/Ashu-Dhakre","https://www.youtube.com/@teaktidesourcingagency"]}
-OLD = '"author": {"@type": "Person", "name": "Ashu Dhakre", "jobTitle": "Founder, Teak & Tide Sourcing"}'
+AUTH = {"@type":"Person","name":"Ashu Kumar Dhakre", "alternateName": ["Ashu Dhakre", "Ashu Kumar"],"jobTitle":"Founder, Teak & Tide Sourcing","url":"https://about.me/ashudhakre","sameAs":["https://about.me/ashudhakre","https://www.quora.com/profile/Ashu-Dhakre","https://www.youtube.com/@teaktidesourcingagency"]}
+OLD = '"author": {"@type": "Person", "name": "Ashu Kumar Dhakre", "alternateName": ["Ashu Dhakre", "Ashu Kumar"], "jobTitle": "Founder, Teak & Tide Sourcing"}'
 
 for b in P.POSTS:
     BP.build(b)

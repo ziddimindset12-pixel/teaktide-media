@@ -67,7 +67,7 @@ qs = [("هل تدخل السلع الهندية إلى الإمارات بدون
 body = f"""
   <section class="page-head"><div class="wrap"><div class="crumb"><a href="/ar/">وكيل توريد في الهند</a> / الإمارات</div><span class="eyebrow">دليل المشتري · الإمارات</span><h1>الاستيراد من الهند إلى الإمارات: الرسوم والضريبة والمستندات</h1><p>ما يحتاجه التاجر في الإمارات قبل أن يشتري من مورد هندي.</p></div></section>
   <section class="block"><div class="wrap article">
-    <p class="meta">بقلم Ashu Dhakre</p>
+    <p class="meta">بقلم Ashu Kumar Dhakre</p>
     <p>الهند من أكبر الشركاء التجاريين للإمارات. يشتري التجار في دبي وأبوظبي والشارقة من الهند الأرز والتوابل والشاي والمكسرات والمنسوجات والملابس والمفروشات والحرف اليدوية، ويعيد كثير منهم تصديرها إلى باقي دول الخليج وأفريقيا.</p>
     <h2>1. الرسوم الجمركية واتفاقية CEPA</h2>
     <p>تطبّق الإمارات التعرفة الجمركية الموحّدة لدول الخليج، والرسم الأساسي 5% على معظم السلع. لكن اتفاقية الشراكة الاقتصادية الشاملة بين الهند والإمارات (CEPA) سارية منذ 1 مايو 2022، وتسمح بدخول معظم السلع الهندية بدون رسوم جمركية.</p>
@@ -99,7 +99,7 @@ qs = [("هل توجد اتفاقية تجارة حرة بين الهند وال�
 body = f"""
   <section class="page-head"><div class="wrap"><div class="crumb"><a href="/ar/">وكيل توريد في الهند</a> / السعودية</div><span class="eyebrow">دليل المشتري · السعودية</span><h1>الاستيراد من الهند إلى السعودية: سابر والغذاء والدواء والرسوم والضريبة</h1><p>التسجيلات والشهادات والملصقات التي تطلبها الجمارك السعودية حتى تُفسَح بضاعتك الهندية بدون تأخير.</p></div></section>
   <section class="block"><div class="wrap article">
-    <p class="meta">بقلم Ashu Dhakre</p>
+    <p class="meta">بقلم Ashu Kumar Dhakre</p>
     <p>السعودية من أكبر الشركاء التجاريين للهند. يشتري المستوردون السعوديون من الهند الأرز البسمتي والتوابل والشاي والمنسوجات والملابس والمفروشات ومواد البناء وقطع غيار السيارات والآلات. والشحن قصير، والطلب يزداد مع مشاريع رؤية 2030.</p>
     <h2>1. التسجيل</h2>
     <p>للاستيراد التجاري تحتاج إلى سجل تجاري من وزارة التجارة وحساب مستورد لدى هيئة الزكاة والضريبة والجمارك. يعمل معظم المستوردين مع مخلّص جمركي مرخّص في جدة أو الدمام أو الرياض.</p>
@@ -161,7 +161,7 @@ qs = [("¿Hay acuerdo comercial entre la UE y la India?", "Las negociaciones con
 body = f"""
   <section class="page-head"><div class="wrap"><div class="crumb"><a href="/es/">Agente de compras en la India</a> / Importar a España</div><span class="eyebrow">Guía para compradores · España</span><h1>Cómo importar de la India a España: EORI, aranceles, IVA y puertos</h1><p>Los registros, impuestos y normas de producto que afronta una empresa española cuando compra en la India.</p></div></section>
   <section class="block"><div class="wrap article">
-    <p class="meta">Por Ashu Dhakre</p>
+    <p class="meta">Por Ashu Kumar Dhakre</p>
     <p>Los importadores españoles compran a la India de todo: ropa y textil hogar de algodón, artículos de piel y componentes de calzado, especias, arroz, artesanía, productos químicos y piezas de automoción. España forma parte de la UE, así que los aranceles y la mayoría de las normas de producto son comunes a toda la UE. Lo propio de España es la Agencia Tributaria, los tipos de IVA y algunos territorios con régimen propio.</p>
     <h2>1. Consiga un número EORI</h2>
     <p>Toda empresa que importa en la UE necesita un número EORI. En España lo gestiona la Agencia Tributaria (AEAT) y suele basarse en el NIF de la empresa. Su agente de aduanas lo necesita antes de presentar la declaración de importación.</p>

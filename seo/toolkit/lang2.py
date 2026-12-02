@@ -35,7 +35,7 @@ qs = [("Existe-t-il un accord commercial entre l'UE et l'Inde ?", "Les négociat
 body = f"""
   <section class="page-head"><div class="wrap"><div class="crumb"><a href="/fr/">Agent de sourcing en Inde</a> / Importer en France</div><span class="eyebrow">Guide acheteur · France</span><h1>Importer d'Inde en France : EORI, droits de douane, TVA et étiquetage</h1><p>Ce qu'une entreprise française doit enregistrer, ce qu'elle paiera, et comment fonctionne la TVA à l'importation.</p></div></section>
   <section class="block"><div class="wrap article">
-    <p class="meta">Par Ashu Dhakre</p>
+    <p class="meta">Par Ashu Kumar Dhakre</p>
     <p>La France achète à l'Inde des vêtements et du linge de maison, de la maroquinerie, des bijoux, des épices et du thé, de l'artisanat, des produits chimiques et des pièces mécaniques. Comme tous les pays de l'UE, la France applique les droits de douane et les règles produits de l'UE. Deux points sont propres à la France : le paiement de la TVA à l'importation et les règles de langue sur les étiquettes.</p>
     <h2>1. Obtenir un numéro EORI</h2>
     <p>Un numéro EORI est obligatoire pour toute importation dans l'UE. Les entreprises françaises le demandent à la douane, en général à partir de leur numéro SIRET. Votre représentant en douane ne peut pas dédouaner sans lui.</p>
@@ -76,7 +76,7 @@ qs = [("Gibt es ein Freihandelsabkommen zwischen der EU und Indien?", "Die Verha
 body = f"""
   <section class="page-head"><div class="wrap"><div class="crumb"><a href="/de/">Einkaufsagent in Indien</a> / Import nach Deutschland</div><span class="eyebrow">Leitfaden für Einkäufer · Deutschland</span><h1>Import aus Indien nach Deutschland: EORI, Zoll, Einfuhrumsatzsteuer und Produktregeln</h1><p>Was ein deutsches Unternehmen einrichten muss, was es zahlt und welche EU-Regeln für indische Produkte wichtig sind.</p></div></section>
   <section class="block"><div class="wrap article">
-    <p class="meta">Von Ashu Dhakre</p>
+    <p class="meta">Von Ashu Kumar Dhakre</p>
     <p>Deutschland ist einer der größten Handelspartner Indiens in Europa. Deutsche Unternehmen kaufen in Indien Textilien und Heimtextilien, Lederwaren, Gewürze und Tee, Autoteile, Maschinenteile, Chemikalien und Kunsthandwerk. Da Deutschland in der EU ist, gelten überwiegend EU-Regeln, mit einigen deutschen Ergänzungen.</p>
     <h2>1. EORI-Nummer beantragen</h2>
     <p>Jedes Unternehmen, das in die EU importiert, braucht eine EORI-Nummer. In Deutschland beantragen Sie sie beim Zoll. Sie ist kostenlos, und ohne sie kann Ihr Zollagent keine Einfuhranmeldung abgeben.</p>
@@ -116,7 +116,7 @@ qs = [("هل توجد ضريبة قيمة مضافة في قطر؟", "لا. لم
 body = f"""
   <section class="page-head"><div class="wrap"><div class="crumb"><a href="/ar/">وكيل توريد في الهند</a> / قطر</div><span class="eyebrow">دليل المشتري · قطر</span><h1>الاستيراد من الهند إلى قطر: الرسوم الجمركية والتراخيص وتصديق المستندات</h1><p>من يحق له الاستيراد، وما الرسوم المطبّقة، وأي المستندات تحتاج إلى تصديق، وكيف تصل البضاعة إلى ميناء حمد.</p></div></section>
   <section class="block"><div class="wrap article">
-    <p class="meta">بقلم Ashu Dhakre</p>
+    <p class="meta">بقلم Ashu Kumar Dhakre</p>
     <p>الهند من أهم موردي الغذاء إلى قطر. يشتري المستوردون القطريون من الهند الأرز والتوابل والخضار والفواكه والشاي واللحوم ومنتجات الألبان، إلى جانب المنسوجات ومواد البناء والأثاث والحرف اليدوية. القواعد أبسط من أوروبا، لكن المستندات يجب أن تكون دقيقة.</p>
     <h2>1. من يحق له الاستيراد</h2>
     <p>الاستيراد التجاري إلى قطر يتم عبر شركة لديها سجل تجاري قطري ومقيّدة في سجل المستوردين. يعمل الموردون الأجانب عادةً عبر مستورد أو موزّع أو وكيل محلي يملك هذه التسجيلات. وتُقدَّم البيانات الجمركية إلكترونياً عبر نظام التخليص الجمركي في قطر، غالباً عن طريق وكيل تخليص مرخّص.</p>

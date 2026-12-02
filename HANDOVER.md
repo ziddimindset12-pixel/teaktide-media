@@ -1,6 +1,6 @@
 # Teak & Tide website: handover for a new Claude chat
 
-The owner (Ashu Dhakre) speaks Hinglish only. Business decisions, goals and rules are in Claude memory: `/areas/sourcing-agency-business.md` (read it first).
+The owner (Ashu Kumar Dhakre) speaks Hinglish only. Business decisions, goals and rules are in Claude memory: `/areas/sourcing-agency-business.md` (read it first).
 
 ## Where things are
 - Live site: https://teakandtidesourcing.com (Cloudflare Pages).

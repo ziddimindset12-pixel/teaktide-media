@@ -7,7 +7,7 @@ META={
 "services":("Sourcing Services in India: Search, Negotiation, QC | Teak & Tide","Supplier search, price negotiation, samples, production follow-up, AQL quality inspection and export support for buyers sourcing from India."),
 "products":("Products We Source from India | Teak & Tide Sourcing","India's top export categories sourced to your requirement: spices, agri products, dry fruits, herbs, leather goods, handicrafts and textiles."),
 "process":("How Sourcing from India Works: 6 Steps | Teak & Tide Sourcing","From requirement and supplier search to samples, production, quality inspection and shipping. Trade terms EXW, FOB, CIF and DDP explained."),
-"about":("About Teak & Tide Sourcing | Buying Agent in Delhi NCR, India","Teak & Tide Sourcing is a buying agency in Delhi NCR helping overseas brands and importers buy from Indian suppliers safely. Founder: Ashu Dhakre."),
+"about":("About Teak & Tide Sourcing | Buying Agent in Delhi NCR, India","Teak & Tide Sourcing is a buying agency in Delhi NCR helping overseas brands and importers buy from Indian suppliers safely. Founder: Ashu Kumar Dhakre."),
 "case-study":("Example Case Study: Sourcing Brass Lamps from India | Teak & Tide","An illustrative example of how a first order runs with a sourcing agent in India, from supplier shortlist to inspection and shipment."),
 "faq":("Sourcing Agent India FAQ: Fees, MOQ, Samples | Teak & Tide","Answers to common questions about working with a sourcing agent in India: fees, commitment fee, MOQ, samples, payment, quality inspection and shipping."),
 "contact":("Get a Quote: Sourcing from India | Teak & Tide Sourcing","Send your sourcing requirement and get a reply within one business day. WhatsApp +91 70423 67845. Based in Delhi NCR, India."),
