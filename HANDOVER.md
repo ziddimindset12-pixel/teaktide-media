@@ -48,3 +48,11 @@ Check on a phone width (390px) and desktop before pushing. Verify live pages wit
 - Header: menu button below 1180 px; compact language icon from 1180 px up.
 - Mobile menu order: … FAQ, Supplier Registration, Contact & quote (always last). Checklist is not in the mobile menu (footer + homepage banner only).
 - Monthly scheduled task "Teak & Tide toolkit data check (monthly)" (3rd of each month) re-checks duty/FTA/EUDR/fair/holiday facts.
+
+## 2 Dec 2026 — languages completed (11 languages, sitemap 164)
+- New country guides: es Chile/Colombia/Peru (lang4a.py), ar Bahrain/Egypt/Jordan (lang4a.py), fr Belgium/Canada/Morocco + de Austria/Switzerland (lang4b.py).
+- New languages ko + pl (lang5.py): landing paired with /sourcing-agent-in-india/, guides are solo pages.
+- Product guides spices/textiles/leather in es fr de it pt nl ja ar (lang6_*.py using lang_prod.py), paired with /spices/, /textiles/, /leather-goods/.
+- Pages with no English twin go through lang_solo.solo() (self hreflang only); list in solo_pages.json.
+- After adding pairs to lang_pairs.json always run lang_cluster.py. Footer language list lives in every page (search for lang="pl">Polski).
+- Korean pages get word-break:keep-all from lang_common.page().
