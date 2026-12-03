@@ -1,7 +1,7 @@
 from posts_v7 import faq, AGENT
 POSTS = []
 
-EU_FTA = '<p>The EU and India concluded negotiations on a free trade agreement in January 2026. Signing is targeted for December 2026, and the agreement still has to be ratified before any duty cuts apply, so for now use the TARIC rate that applies on your import date. Once it is in force, many Indian labour-intensive products such as textiles, leather and footwear are expected to enter duty-free.</p>'
+EU_FTA = '<p>The EU and India concluded negotiations on a free trade agreement in January 2026. Signing is set for 16 December 2026 in Brussels, and the agreement still has to be ratified before any duty cuts apply, so for now use the TARIC rate that applies on your import date. Once it is in force, many Indian labour-intensive products such as textiles, leather and footwear are expected to enter duty-free.</p>'
 
 # ---------------- COUNTRY GUIDES ----------------
 POSTS.append(dict(
@@ -47,7 +47,7 @@ body='''
     ''' + AGENT + faq(
 ("Do I need an EORI number to import from India to Spain?", "Yes. Every business importing goods into the EU needs an EORI number. In Spain it is issued through the Agencia Tributaria (AEAT), usually based on your NIF."),
 ("What is the import VAT rate in Spain?", "The standard IVA rate is 21%. Most food is taxed at 10% and some basic foods at 4%. The Canary Islands use IGIC instead of IVA."),
-("Is there a free trade agreement between Spain and India?", "Trade agreements are made at EU level. The EU-India agreement was concluded in January 2026 and is expected to be signed in December 2026, but its lower duties only apply once it enters into force."))))
+("Is there a free trade agreement between Spain and India?", "Trade agreements are made at EU level. The EU-India agreement was concluded in January 2026 and is set to be signed on 16 December 2026, but its lower duties only apply once it enters into force."))))
 
 POSTS.append(dict(
 slug="import-from-india-to-france", view="blog-france-import",

@@ -2,7 +2,7 @@ from tools_common import *
 # per country: name, agreement status, tax, notes per category, official tool, guide link
 C = {
  "us": {"n":"United States","fta":"No trade agreement in force. A framework for a first-stage deal was agreed in February 2026 and talks continue.","st":"amber",
-        "extra":"Since 24 July 2026 most Indian goods pay an extra 10% under Section 301 on top of the normal (MFN) duty. Steel, aluminium, copper and some auto parts face separate Section 232 tariffs. The $800 de minimis exemption is suspended.",
+        "extra":"Since 24 July 2026 most Indian goods pay an extra 10% under Section 301 on top of the normal (MFN) duty. Steel, aluminium, copper and some auto parts face separate Section 232 tariffs. The $800 de minimis exemption is suspended. On 25 November 2026 the US Trade Representative proposed a higher Section 301 tariff on India of up to 25% (17% if a US–India trade deal is concluded). This is only a proposal: comments are open until 5 January 2027 and hearings start on 25 January 2027, so the 10% still applies until a final notice is published.",
         "tax":"No VAT at import. Small fees apply: merchandise processing fee (MPF) and harbor maintenance fee (HMF) for sea freight.",
         "cat":{"food":"Many raw spices and nuts have low or zero normal duty, plus the extra 10%.","tex":"Clothing and home textiles often 10% to 30% normal duty, plus the extra 10%.","lea":"Leather bags and footwear often carry normal duty of around 8% to 10%, some lines higher, plus the extra 10%.","hand":"Many handicrafts have low or zero normal duty, plus the extra 10%."},
         "tool":("US HTS search (USITC)","https://hts.usitc.gov/"),"guide":"/blog/us-tariffs-on-indian-goods/"},
@@ -11,7 +11,7 @@ C = {
         "tax":"Import VAT 20% (some food lower or zero). VAT-registered businesses can use postponed VAT accounting.",
         "cat":{"food":"Most spices, nuts and processed food go to zero under the deal; some sensitive lines keep duty.","tex":"Textiles and clothing (previously up to 12%) mostly zero with origin proof.","lea":"Leather goods and footwear (previously up to 16%) mostly zero with origin proof.","hand":"Most handicrafts zero with origin proof."},
         "tool":("UK Trade Tariff","https://www.trade-tariff.service.gov.uk/"),"guide":"/blog/import-from-india-to-uk-zero-duty/"},
- "eu": {"n":"European Union (Germany, France, Netherlands, Italy, Spain and others)","fta":"EU–India agreement concluded in January 2026, signing targeted for December 2026. It is not yet in force, so normal EU duty applies.","st":"amber",
+ "eu": {"n":"European Union (Germany, France, Netherlands, Italy, Spain and others)","fta":"EU–India agreement concluded in January 2026, signing set for 16 December 2026 in Brussels. It still needs approval after signing and is not yet in force, so normal EU duty applies.","st":"amber",
         "extra":"One EU tariff (TARIC) applies in every member state. Once the agreement is in force, many Indian textiles, leather and footwear lines are expected to become duty-free.",
         "tax":"Import VAT by country: Germany 19% (7% most food), France 20% (5.5% most food), Netherlands 21% (9% food), Italy 22%, Spain 21% (10% most food).",
         "cat":{"food":"Many spices and raw materials low or zero; processed food varies.","tex":"Clothing often around 12%; home textiles similar.","lea":"Leather goods and footwear vary by type; footwear can be higher.","hand":"Many handicrafts low or zero."},
@@ -60,7 +60,7 @@ content = f"""
         <label>Product type<select id="d-p">{copts}</select></label>
       </div>
       <div class="tool-out" id="d-out" aria-live="polite"></div>
-      <p class="tool-note">General guide, updated December 2026. Duty depends on the exact HS code, the origin rules and the date of import. Confirm the rate with your customs broker before you price a product.</p>
+      <p class="tool-note">General guide, updated 3 December 2026. Duty depends on the exact HS code, the origin rules and the date of import. Confirm the rate with your customs broker before you price a product.</p>
     </div>
     <h2>Three things that change your duty</h2>
     <ul>
@@ -81,8 +81,8 @@ function run(){var c=D.c[g("d-c").value],p=g("d-p").value,h="<h3>"+c.n+"</h3><p>
  g("d-out").innerHTML=h;}
 g("d-c").addEventListener("change",run);g("d-p").addEventListener("change",run);run();})();"""
 qs = [("Which countries have a trade agreement with India?", "Among major buyer markets, the UK (since July 2026), the UAE, Australia, New Zealand (since October 2026), Singapore, Malaysia (through ASEAN and a bilateral deal) and Japan have agreements in force. The EU deal is concluded but not yet in force."),
-      ("What tariff does the USA charge on Indian goods?", "Most Indian goods pay the normal US duty plus an extra 10% under Section 301, in place since 24 July 2026. Some metals and auto parts face separate Section 232 tariffs."),
+      ("What tariff does the USA charge on Indian goods?", "Most Indian goods pay the normal US duty plus an extra 10% under Section 301, in place since 24 July 2026. Some metals and auto parts face separate Section 232 tariffs. A rise to up to 25% was proposed in November 2026 but is not in force yet."),
       ("Is duty zero automatically under a trade agreement?", "No. The goods must meet the agreement's rules of origin and you must claim the preference with the right proof of origin. Without it, the normal rate applies."),
       ("Do I also pay VAT or GST?", "In most countries, yes. Import VAT or GST is charged on top of duty and VAT-registered businesses can usually reclaim it. The USA has no VAT and Qatar has none at present.")]
 print(page("import-duty-checker", "tool-duty", "Import Duty Checker: India to Your Country | Teak & Tide", "Check trade agreements, tariffs and import VAT for goods from India to the USA, UK, EU, Canada, Australia, UAE and more. Free guide tool.",
-     "Import Duty Checker: India to Your Country", "Trade agreements, extra tariffs and import taxes for goods from India, by country and product type.", content, js, qs, "Import Duty Checker for Goods from India", "Trade agreement status, tariffs and import VAT for goods from India by destination country.", "Import duty checker"))
+     "Import Duty Checker: India to Your Country", "Trade agreements, extra tariffs and import taxes for goods from India, by country and product type.", content, js, qs, "Import Duty Checker for Goods from India", "Trade agreement status, tariffs and import VAT for goods from India by destination country.", "Import duty checker", modified="2026-12-03"))

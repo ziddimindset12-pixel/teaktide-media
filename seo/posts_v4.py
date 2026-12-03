@@ -74,7 +74,7 @@ cat_href="/sourcing-from-india-for-usa-buyers/", cat_label="Sourcing for US buye
 wa_text="I want to import from India to the USA.",
 card="How US duties on Indian goods stack up in late 2026, what's exempt, and how to work out landed cost.",
 body='''
-    <p>If you buy from India for the US market, 2026 has been a confusing year. Tariffs went up sharply in 2025, a court ruling knocked out one set of them, a temporary surcharge came and went, and a new tariff started in July. Here's where things stand as of November 2026, in plain English.</p>
+    <p>If you buy from India for the US market, 2026 has been a confusing year. Tariffs went up sharply in 2025, a court ruling knocked out one set of them, a temporary surcharge came and went, and a new tariff started in July. Here's where things stand as of early December 2026, in plain English.</p>
     <p><em>Trade rules are moving quickly. Always confirm the rate for your exact HTS code with your customs broker before you place an order.</em></p>
 
     <h2>The layers that make up your duty</h2>
@@ -89,7 +89,9 @@ body='''
     <p>Formal entries also pay the Merchandise Processing Fee, and sea shipments pay the Harbor Maintenance Fee. These are small but should be in your landed cost.</p>
 
     <h2>What about the trade deal?</h2>
-    <p>India and the US agreed a framework for a first-stage trade agreement in February 2026, and talks are continuing. Nothing final has been signed yet, and the US has said India will get a comparative tariff advantage once a separate investigation into excess capacity is finished. Until there's a signed deal, plan on the rates above.</p>
+    <p>India and the US agreed a framework for a first-stage trade agreement in February 2026, and talks are continuing. Nothing final has been signed yet.</p>
+    <p>The excess capacity investigation has now reached a first result. On 25 November 2026 the US Trade Representative proposed a Section 301 tariff on Indian goods of up to 25%, or 17% if India concludes a trade agreement with the US. Generic medicines and smartphones are proposed to be left out, and goods already under Section 232 keep their own tariffs. The proposed rate counts the existing Section 301 duty towards it, so it is not simply added on top of the 10%.</p>
+    <p>This is a proposal, not a new rate. Comments are open until 5 January 2027 and public hearings start on 25 January 2027. Nothing changes at the border until a final notice is published. For orders shipping in the next few months, price at the current 10%, but if you buy textiles, clothing or other goods with thin margins, it is worth working out what a 17% or 25% rate would do to your landed cost before you commit to a large contract.</p>
 
     <h2>Small parcels are no longer duty-free</h2>
     <p>The $800 de minimis exemption, which used to let small parcels in without duty, is suspended. Even small orders and samples now go through customs with duty. If you're testing a product with a small shipment, include duty and brokerage in your sums.</p>

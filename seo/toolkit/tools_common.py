@@ -32,7 +32,7 @@ TOOL_CSS = """<style>
 .hs-i code{font:700 1.05rem/1 ui-monospace,Menlo,monospace;color:#0c3326;white-space:nowrap}
 .doc-l{margin:6px 0 12px;padding-left:20px}.doc-l li{margin:4px 0}
 </style>"""
-def page(slug, view, title, desc, h1, lede, content, js, qs, schema_name, schema_desc, crumb):
+def page(slug, view, title, desc, h1, lede, content, js, qs, schema_name, schema_desc, crumb, modified="2026-12-01"):
     path = f"/{slug}/"
     assert len(title) <= 60, (slug, len(title)); assert len(desc) <= 155, (slug, len(desc))
     rel = '<p style="margin-top:28px;font-size:15px"><strong>More in the Buyer Toolkit:</strong> <a href="/product-finder/">Product finder</a> · <a href="/import-duty-checker/">Import duty checker</a> · <a href="/hs-code-finder-india/">HS code finder</a> · <a href="/order-timeline-planner/">Order timeline</a> · <a href="/free-tools/">Import calculators</a> · <a href="/buyer-toolkit/">All tools</a></p>'
@@ -45,5 +45,5 @@ def page(slug, view, title, desc, h1, lede, content, js, qs, schema_name, schema
     {faq_html(qs)}
     {rel}
   </div></section>"""
-    ld = [crumbs(crumb, path, TK), faq_ld(qs), {"@context": "https://schema.org", "@type": "WebApplication", "name": schema_name, "description": schema_desc, "url": BASE + path, "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Teak & Tide Sourcing", "url": BASE + "/"}, "author": AUTHOR, "dateModified": "2026-12-01"}]
+    ld = [crumbs(crumb, path, TK), faq_ld(qs), {"@context": "https://schema.org", "@type": "WebApplication", "name": schema_name, "description": schema_desc, "url": BASE + path, "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Teak & Tide Sourcing", "url": BASE + "/"}, "author": AUTHOR, "dateModified": modified}]
     return make_page(path, view, title, desc, body, ld, extra_js=f"<script>\n{js}\n</script>")
