@@ -18,5 +18,11 @@ export async function onRequest(context) {
       headers: { "content-type": "text/html; charset=utf-8" },
     });
   }
+  if (url.pathname.startsWith("/assets/") && url.pathname.endsWith(".json")) {
+    const res = await context.next();
+    const out = new Response(res.body, res);
+    out.headers.set("X-Robots-Tag", "noindex");
+    return out;
+  }
   return context.next();
 }
