@@ -7,6 +7,10 @@ export async function onRequest(context) {
     url.protocol = "https:";
     return Response.redirect(url.toString(), 301);
   }
+  // Keep repo-only files (GitHub workflows) off the public site.
+  if (url.pathname.startsWith("/.github")) {
+    return new Response("Not found", { status: 404 });
+  }
   // Naver Search Advisor verification file: serve it directly at the .html path,
   // because Cloudflare Pages would otherwise redirect *.html to the extensionless URL.
   if (url.pathname === "/naver40c5574c6aae2ab4a0b50b41074f5161.html") {

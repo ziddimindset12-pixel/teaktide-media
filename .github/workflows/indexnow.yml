@@ -1,0 +1,49 @@
+name: IndexNow ping
+on:
+  push:
+    branches: [website]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Submit every URL in sitemap.xml"
+        default: "false"
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Wait for Cloudflare deploy
+        run: sleep 120
+      - name: Submit URLs
+        env:
+          ALL: ${{ github.event.inputs.all }}
+        run: |
+          python3 - <<'PY'
+          import os, re, json, subprocess, urllib.request
+          B = "https://teakandtidesourcing.com"
+          KEY = "31b177eb7bd54c4088b7fd886be0a36a"
+          if os.environ.get("ALL") == "true":
+              urls = re.findall(r"<loc>([^<]+)</loc>", open("sitemap.xml").read())
+          else:
+              out = subprocess.run(["git", "diff", "--name-only", "HEAD~1", "HEAD"], capture_output=True, text=True).stdout.split()
+              sm = open("sitemap.xml").read()
+              urls = []
+              for f in out:
+                  if f.endswith("index.html"):
+                      p = "/" + f[: -len("index.html")]
+                      u = B + p
+                      if u in sm:
+                          urls.append(u)
+          urls = sorted(set(urls))[:10000]
+          print(len(urls), "URLs")
+          if not urls:
+              raise SystemExit(0)
+          body = json.dumps({"host": "teakandtidesourcing.com", "key": KEY,
+                             "keyLocation": f"{B}/{KEY}.txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          with urllib.request.urlopen(req) as r:
+              print("IndexNow status", r.status)
+          PY
