@@ -553,3 +553,40 @@ html.tt-intro body::after { content: "TEAK & TIDE"; position: fixed; left: 50%; 
   .wa-float::after, .hero .btn-gold, .cta-band .btn-gold, .wave-glint, .mo .hero .ticket dt, .mo .hero .ticket dd, .mo .hero h1 .gold, .art-frame::after { animation: none !important; }
   html.tt-intro body::before, html.tt-intro body::after { display: none; }
 }
+/* ---- Motion layer, part 2 ---- */
+/* inner page bands: slow gold wave */
+.page-head::before { content: ""; position: absolute; left: 0; right: 0; bottom: 3px; height: 40px; pointer-events: none; opacity: .55; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='40' viewBox='0 0 600 40'%3E%3Cpath d='M0 22 C100 8 200 8 300 22 S500 36 600 22' fill='none' stroke='%23d9a95e' stroke-width='1.4'/%3E%3C/svg%3E") repeat-x 0 100% / 600px 40px; animation: tt-wave 22s linear infinite; }
+@keyframes tt-wave { to { background-position: 600px 100%; } }
+/* FAQ: answer slides open, sign turns */
+.faq summary::after { transition: transform .3s ease; }
+.faq details[open] summary::after { transform: rotate(180deg); }
+.faq details[open] > .ans { animation: tt-open .35s ease both; }
+@keyframes tt-open { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+/* forms: spinner while sending, check mark on success */
+form button[type=submit][disabled] { position: relative; color: transparent !important; }
+form button[type=submit][disabled]::after { content: ""; position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; animation: tt-spin .8s linear infinite; }
+@keyframes tt-spin { to { transform: rotate(360deg); } }
+.ok-check { display: block; width: 52px; height: 52px; margin: 0 0 10px; }
+.ok-check svg { width: 100%; height: 100%; fill: none; stroke: #1f8f4e; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ok-check circle { stroke-dasharray: 145; stroke-dashoffset: 145; animation: tt-draw .6s ease forwards; }
+.ok-check path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: tt-draw .35s ease .55s forwards; }
+@keyframes tt-draw { to { stroke-dashoffset: 0; } }
+/* case study timeline */
+.mo ol.timeline.rv-tl { border-left-color: transparent; background: linear-gradient(#c4924a,#c4924a) 0 0 / 2px 0 no-repeat; transition: background-size 1.6s ease; }
+.mo ol.timeline.rv-tl.in { background-size: 2px 100%; }
+.mo ol.timeline.rv-tl li { opacity: 0; transform: translateX(-8px); transition: opacity .5s ease, transform .5s ease; }
+.mo ol.timeline.rv-tl.in li { opacity: 1; transform: none; }
+ol.timeline li:nth-child(2) { transition-delay: .4s; } ol.timeline li:nth-child(3) { transition-delay: .8s; } ol.timeline li:nth-child(4) { transition-delay: 1.2s; } ol.timeline li:nth-child(5) { transition-delay: 1.6s; }
+/* order timeline planner bars */
+.gbar { position: relative; display: block; height: 8px; margin-top: 8px; border-radius: 99px; background: #efe8da; overflow: hidden; }
+.gbar i { position: absolute; top: 0; bottom: 0; border-radius: 99px; background: var(--gold-grad); transition: width .6s cubic-bezier(.2,.7,.2,1); }
+/* product finder: result cards arrive one by one */
+.fd-results > li { animation: tt-up .45s ease both; }
+.fd-results > li:nth-child(2) { animation-delay: .06s; } .fd-results > li:nth-child(3) { animation-delay: .12s; } .fd-results > li:nth-child(4) { animation-delay: .18s; } .fd-results > li:nth-child(5) { animation-delay: .24s; } .fd-results > li:nth-child(6) { animation-delay: .3s; } .fd-results > li:nth-child(n+7) { animation-delay: .36s; }
+@keyframes tt-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.fd-card .fd-cat { background: linear-gradient(100deg, var(--teak) 40%, #f0cf8c 50%, var(--teak) 60%) 100% 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: tt-shine 1.6s ease .3s 1 both; }
+@media (prefers-reduced-motion: reduce) {
+  .page-head::before, .faq details[open] > .ans, .fd-results > li, .fd-card .fd-cat, .ok-check circle, .ok-check path { animation: none !important; }
+  .ok-check circle, .ok-check path { stroke-dashoffset: 0; }
+  .mo ol.timeline.rv-tl li { opacity: 1; transform: none; }
+}

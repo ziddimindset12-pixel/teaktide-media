@@ -360,6 +360,6 @@ var TESTIMONIALS = [
 /* Motion layer: loaded after the page is ready, so it never delays content */
 (function () {
   var s = document.createElement("script");
-  s.src = "/assets/motion.js?v=20261205m"; s.defer = true;
+  s.src = "/assets/motion.js?v=20261205n"; s.defer = true;
   document.body.appendChild(s);
 })();

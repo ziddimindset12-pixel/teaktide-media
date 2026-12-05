@@ -320,7 +320,7 @@
   /* ---------- 9. calculator results count to the new number ---------- */
   function toolNumbers() {
     if (RM) return;
-    $$('[id$="-out"]').forEach(function (box) {
+    $$('[id$="-out"]:not(#t-out)').forEach(function (box) {
       var prev = [], busy = false;
       var mo = new MutationObserver(function () {
         if (busy) return;
@@ -368,8 +368,53 @@
     p.parentNode.appendChild(q);
   }
 
+
+  /* ---------- form success: check mark draws itself ---------- */
+  function formSuccess() {
+    ["f-status", "ck-status", "sr-box"].forEach(function (id) {
+      var box = document.getElementById(id); if (!box) return;
+      var mo = new MutationObserver(function () {
+        if (!/thank you/i.test(box.textContent) || box.querySelector(".ok-check")) return;
+        var tick = document.createElement("span"); tick.className = "ok-check"; tick.setAttribute("aria-hidden", "true");
+        tick.innerHTML = '<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M15 27l7 7 15-16"/></svg>';
+        box.insertBefore(tick, box.firstChild); mo.takeRecords();
+      });
+      mo.observe(box, { childList: true, subtree: true, characterData: true });
+    });
+  }
+
+  /* ---------- case study timeline: line draws down, dots appear ---------- */
+  function caseTimeline() {
+    $$("ol.timeline").forEach(function (ol) {
+      if (RM || ol.getBoundingClientRect().top < innerHeight * 0.8) return;
+      ol.classList.add("rv-tl");
+      onView(ol, function (v, io) { if (v) { ol.classList.add("in"); io.disconnect(); } }, { threshold: 0.3 });
+    });
+  }
+
+  /* ---------- order timeline planner: bars grow like a real schedule ---------- */
+  function planBars() {
+    var box = document.getElementById("t-out"); if (!box) return;
+    function build() {
+      var lis = $$("ol.tl li", box); if (!lis.length || lis[0].querySelector(".gbar")) return;
+      var lo = 0, hi = 0, rows = lis.map(function (li) {
+        var m = li.textContent.match(/(\d+)\s*[–-]\s*(\d+)\s*days/); var a = m ? +m[1] : 0, b = m ? +m[2] : 0;
+        var r = { li: li, start: lo, end: hi + b }; lo += a; hi += b; return r;
+      });
+      rows.forEach(function (r, i) {
+        var bar = document.createElement("span"); bar.className = "gbar"; bar.setAttribute("aria-hidden", "true");
+        var fill = document.createElement("i");
+        fill.style.left = (100 * r.start / hi) + "%"; fill.style.width = RM ? (100 * (r.end - r.start) / hi) + "%" : "0";
+        bar.appendChild(fill); r.li.appendChild(bar);
+        if (!RM) setTimeout(function () { fill.style.width = (100 * (r.end - r.start) / hi) + "%"; }, 60 + i * 90);
+      });
+    }
+    var mo = new MutationObserver(function () { mo.disconnect(); build(); mo.observe(box, { childList: true }); });
+    build(); mo.observe(box, { childList: true });
+  }
+
   function init() {
-    heroGlobe(); routeFigure(); catArt(); countUp(); steps(); catSlider(); toolNumbers(); header(); readBar(); waveLight(); reveal();
+    heroGlobe(); routeFigure(); catArt(); countUp(); steps(); catSlider(); toolNumbers(); header(); readBar(); waveLight(); formSuccess(); caseTimeline(); planBars(); reveal();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
