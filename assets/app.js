@@ -356,3 +356,10 @@ var TESTIMONIALS = [
     if (e.key === "Escape") dds.forEach(function (d) { d.open = false; });
   });
 })();
+
+/* Motion layer: loaded after the page is ready, so it never delays content */
+(function () {
+  var s = document.createElement("script");
+  s.src = "/assets/motion.js?v=20261205m"; s.defer = true;
+  document.body.appendChild(s);
+})();

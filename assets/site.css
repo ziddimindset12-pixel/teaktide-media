@@ -474,3 +474,82 @@ header .lang { flex: none; }
 
 /* Related buyer guides */
 .article .related-guides ul{display:block;columns:2;column-gap:28px}.related-guides li{margin:0 0 6px;break-inside:avoid}@media (max-width:600px){.article .related-guides ul{columns:1}}
+
+/* ===== Motion layer (Dec 2026) — see /assets/motion.js ===== */
+.globe-live { height: auto; aspect-ratio: 1; opacity: 0.85; }
+@media (max-width: 900px) { .globe-live { opacity: 0.4; } }
+.mo .rv { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.mo .rv.in { opacity: 1; transform: none; }
+header { transition: box-shadow .25s ease; }
+header.scrolled { box-shadow: 0 6px 18px rgba(12,51,38,.08); }
+.read-bar { position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 40; background: var(--gold-grad); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
+/* hero: brief rows appear one by one, gold word shines once, wave glint */
+.mo .hero .ticket dt, .mo .hero .ticket dd { animation: tt-row .5s ease both; }
+.hero .ticket dl > :nth-child(1), .hero .ticket dl > :nth-child(2) { animation-delay: .15s; }
+.hero .ticket dl > :nth-child(3), .hero .ticket dl > :nth-child(4) { animation-delay: .3s; }
+.hero .ticket dl > :nth-child(5), .hero .ticket dl > :nth-child(6) { animation-delay: .45s; }
+.hero .ticket dl > :nth-child(7), .hero .ticket dl > :nth-child(8) { animation-delay: .6s; }
+.hero .ticket dl > :nth-child(9), .hero .ticket dl > :nth-child(10) { animation-delay: .75s; }
+.hero .ticket dl > :nth-child(11), .hero .ticket dl > :nth-child(12) { animation-delay: .9s; }
+@keyframes tt-row { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+.mo .hero h1 .gold { background-size: 220% 100%; animation: tt-shine 2.4s ease .4s 1 both; }
+@keyframes tt-shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.wave-glint { stroke-dasharray: 90 1400; animation: tt-glint 7s linear infinite; }
+@keyframes tt-glint { from { stroke-dashoffset: 1490; } to { stroke-dashoffset: 0; } }
+/* stats strip */
+.stats-strip { background: var(--tide); color: var(--on-tide); }
+.stats-strip .wrap { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; padding-block: 26px; text-align: center; }
+.stats-strip b { display: block; font: 600 clamp(2rem, 4.2vw, 2.8rem)/1 var(--font-display); background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
+.stats-strip span { display: block; margin-top: 6px; font-size: .9rem; color: #cfdcd4; }
+@media (max-width: 700px) { .stats-strip .wrap { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px 12px; } }
+/* category art: gentle zoom and a light sweep */
+.art-frame { position: relative; display: block; overflow: hidden; border-radius: 10px; margin-bottom: 6px; isolation: isolate; }
+.art-frame > svg.art { display: block; width: 100%; height: auto; margin: 0; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.art-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,240,205,.28) 50%, transparent 65%); transform: translateX(-120%); pointer-events: none; }
+.card:hover .art-frame > svg.art, .card:focus-visible .art-frame > svg.art { transform: scale(1.05); }
+.card:hover .art-frame::after, .card.in .art-frame::after { animation: tt-sweep 1.3s ease .2s 1; }
+@keyframes tt-sweep { to { transform: translateX(120%); } }
+.card .more { display: inline-block; transition: transform .25s ease; }
+.card:hover .more { transform: translateX(4px); }
+/* homepage categories become a swipe slider on phones */
+.cat-nav { display: none; }
+@media (max-width: 760px) {
+  #home-cats { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding-bottom: 6px; scrollbar-width: none; }
+  #home-cats::-webkit-scrollbar { display: none; }
+  #home-cats > .card { flex: 0 0 82%; scroll-snap-align: start; }
+  .cat-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 12px; }
+  .cat-nav button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--gold-line); background: var(--surface); color: var(--tide); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+  .cat-dots { display: flex; gap: 6px; } .cat-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold-line); transition: all .3s; } .cat-dots i.on { width: 20px; border-radius: 4px; background: #c4924a; }
+}
+/* how it works: the gold line fills step by step */
+.mo ol.route.rv-steps li::before { border-bottom-color: transparent; background: linear-gradient(#c4924a,#c4924a) left bottom / 0 2px no-repeat, linear-gradient(var(--line),var(--line)) left bottom / 100% 2px no-repeat; transition: background-size .55s ease; }
+.mo ol.route.rv-steps.in li::before { background-size: 100% 2px, 100% 2px; }
+.mo ol.route.rv-steps li .ic { transform: scale(.6); opacity: 0; transition: transform .45s cubic-bezier(.3,1.6,.5,1), opacity .3s; }
+.mo ol.route.rv-steps.in li .ic { transform: none; opacity: 1; }
+.mo ol.route.rv-steps li h3, .mo ol.route.rv-steps li p { opacity: 0; transition: opacity .5s ease; }
+.mo ol.route.rv-steps.in li h3, .mo ol.route.rv-steps.in li p { opacity: 1; }
+ol.route li:nth-child(2)::before, ol.route li:nth-child(2) .ic, ol.route li:nth-child(2) h3, ol.route li:nth-child(2) p { transition-delay: .35s; }
+ol.route li:nth-child(3)::before, ol.route li:nth-child(3) .ic, ol.route li:nth-child(3) h3, ol.route li:nth-child(3) p { transition-delay: .7s; }
+ol.route li:nth-child(4)::before, ol.route li:nth-child(4) .ic, ol.route li:nth-child(4) h3, ol.route li:nth-child(4) p { transition-delay: 1.05s; }
+ol.route li:nth-child(5)::before, ol.route li:nth-child(5) .ic, ol.route li:nth-child(5) h3, ol.route li:nth-child(5) p { transition-delay: 1.4s; }
+ol.route li:nth-child(6)::before, ol.route li:nth-child(6) .ic, ol.route li:nth-child(6) h3, ol.route li:nth-child(6) p { transition-delay: 1.75s; }
+/* sea route figure on country guides */
+.sea-route { margin: 26px 0 30px; border-radius: 14px; overflow: hidden; background: var(--tide-deep); box-shadow: 0 14px 30px rgba(12,51,38,.16); }
+.sea-route canvas { display: block; width: 100%; height: clamp(220px, 34vw, 300px); }
+.sea-route figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; padding: 12px 16px; color: var(--on-tide); font-size: .92rem; border-top: 1px solid rgba(226,181,111,.25); }
+.sea-route figcaption b { color: var(--gold-hi); font-weight: 600; }
+/* call-to-action pulse: three times, then still */
+.wa-float::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 rgba(31,143,78,.55); animation: tt-ring 2s ease-out 2.5s 3; pointer-events: none; }
+@keyframes tt-ring { to { box-shadow: 0 0 0 16px rgba(31,143,78,0); } }
+.hero .btn-gold, .cta-band .btn-gold { animation: tt-glow 2.2s ease-in-out 1.8s 3; }
+@keyframes tt-glow { 0%,100% { box-shadow: 0 0 0 0 rgba(196,146,74,.5); } 60% { box-shadow: 0 0 0 12px rgba(196,146,74,0); } }
+/* logo intro, homepage only, once per visit */
+html.tt-intro body::before { content: ""; position: fixed; inset: 0; z-index: 100; background: var(--tide-deep); animation: tt-out .35s ease .55s forwards; pointer-events: none; }
+html.tt-intro body::after { content: "TEAK & TIDE"; position: fixed; left: 50%; top: 50%; z-index: 101; transform: translate(-50%,-50%); font: 600 clamp(1.8rem, 6vw, 3rem) var(--font-mark); letter-spacing: .08em; white-space: nowrap; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; animation: tt-logo .55s ease both, tt-out .35s ease .55s forwards; pointer-events: none; }
+@keyframes tt-logo { from { opacity: 0; letter-spacing: .3em; filter: blur(4px); } to { opacity: 1; letter-spacing: .08em; filter: none; } }
+@keyframes tt-out { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  .mo .rv, .mo ol.route.rv-steps li .ic, .mo ol.route.rv-steps li h3, .mo ol.route.rv-steps li p { opacity: 1 !important; transform: none !important; }
+  .wa-float::after, .hero .btn-gold, .cta-band .btn-gold, .wave-glint, .mo .hero .ticket dt, .mo .hero .ticket dd, .mo .hero h1 .gold, .art-frame::after { animation: none !important; }
+  html.tt-intro body::before, html.tt-intro body::after { display: none; }
+}
