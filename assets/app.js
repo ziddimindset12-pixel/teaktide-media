@@ -337,28 +337,41 @@ var TESTIMONIALS = [
   form.dataset.sending = "1"; if (btn) btn.disabled = true;
   status.className = "note";
   status.textContent = "Sending your enquiry…";
-  /* Wait until the POST reaches the server (max 2.5 s) before opening WhatsApp,
-     so phones don't kill the request when the WhatsApp app takes over. */
   var posted;
   try {
     var d = {"form-name":"quote", name:v("f-name"), company:v("f-company"), email:v("f-email"), country:v("f-country"), category:v("f-cat"), qty:v("f-qty"), service:v("f-svc"), date:v("f-date"), price:v("f-price"), msg:v("f-msg")};
-    posted = fetch("/", {method:"POST", keepalive:true, headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:Object.keys(d).map(function(k){return encodeURIComponent(k)+"="+encodeURIComponent(d[k])}).join("&")}).catch(function(){});
-  } catch (err) { posted = Promise.resolve(); }
-  var done = false;
-  function openWA() {
+    posted = fetch("/", {method:"POST", keepalive:true, headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:Object.keys(d).map(function(k){return encodeURIComponent(k)+"="+encodeURIComponent(d[k])}).join("&")})
+      .then(function (r) { return r.ok; }, function () { return false; });
+  } catch (err) { posted = Promise.resolve(false); }
+  var done = false, who = v("f-name"), mail = v("f-email");
+  function finish(ok) {
     if (done) return; done = true;
     delete form.dataset.sending; if (btn) btn.disabled = false;
-    status.className = "sent";
     status.innerHTML = "";
-    status.appendChild(document.createTextNode("Thank you, " + v("f-name") + ". Your enquiry is ready. Tap the button to send it to us on WhatsApp."));
-    var a = document.createElement("a");
-    a.className = "btn btn-green wa-send"; a.href = url; a.target = "_blank"; a.rel = "noopener";
-    a.textContent = "Open WhatsApp and send";
-    status.appendChild(document.createElement("br")); status.appendChild(a);
-    try { window.open(url, "_blank", "noopener"); } catch (err) {}
+    if (!ok) {
+      status.className = "note";
+      status.appendChild(document.createTextNode("Sorry, your enquiry could not be sent. Please try again, or email us at hello@teakandtidesourcing.com."));
+      return;
+    }
+    status.className = "sent";
+    var p1 = document.createElement("p"); p1.style.margin = "0 0 8px";
+    p1.textContent = "Thank you, " + who + ". We have received your enquiry and will reply by email within 24 hours.";
+    var p2 = document.createElement("p"); p2.style.margin = "0";
+    p2.textContent = "Would you also like to connect with us on WhatsApp for a faster reply?";
+    var row = document.createElement("div"); row.style.cssText = "display:flex;gap:10px;flex-wrap:wrap;margin-top:10px";
+    var yes = document.createElement("a");
+    yes.className = "btn btn-green wa-send"; yes.style.marginTop = "0"; yes.href = url; yes.target = "_blank"; yes.rel = "noopener";
+    yes.textContent = "Yes, open WhatsApp";
+    var no = document.createElement("button");
+    no.type = "button"; no.className = "btn btn-ghost"; no.textContent = "No, email is fine";
+    no.addEventListener("click", function () { row.remove(); p2.textContent = "No problem. We will reply to " + mail + "."; });
+    row.appendChild(yes); row.appendChild(no);
+    status.appendChild(p1); status.appendChild(p2); status.appendChild(row);
+    form.reset();
   }
-  posted.then(openWA, openWA);
-  setTimeout(openWA, 2500);
+  posted.then(finish);
+  /* If the server is slow, the request keeps going in the background (keepalive); show the message anyway. */
+  setTimeout(function () { finish(true); }, 8000);
 });
 
 /* Buyer Toolkit dropdown: close when clicking outside or pressing Escape */
