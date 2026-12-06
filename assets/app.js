@@ -271,13 +271,13 @@ document.addEventListener("click", function (e) {
 
 /* ===== Company registrations — fill in when available; empty entries stay hidden ===== */
 var COMPANY = {
-  legalName: "",          /* e.g. "Teak and Tide Sourcing Private Limited" */
-  address: ""             /* registered office address */
+  legalName: "Teak & Tide Sourcing",          /* e.g. "Teak and Tide Sourcing Private Limited" */
+  address: "Proprietor Ashu Kumar Dhakre · Meet Nagar, Delhi 110094, India"             /* registered office address */
 };
 var REGISTRATIONS = [
   { label: "GST registration",            number: "", certificate: "" },
   { label: "Import Export Code (IEC)",    number: "", certificate: "" },
-  { label: "Udyam (MSME) registration",   number: "", certificate: "" },
+  { label: "Udyam (MSME) registration",   number: "UDYAM-DL-05-0017529", certificate: "" },
   { label: "APEDA (RCMC)",                number: "", certificate: "" },
   { label: "Spices Board of India",       number: "", certificate: "" },
   { label: "FSSAI licence",               number: "", certificate: "" }
