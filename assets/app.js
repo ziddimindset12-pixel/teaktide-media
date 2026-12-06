@@ -277,7 +277,7 @@ var COMPANY = {
 var REGISTRATIONS = [
   { label: "GST registration",            number: "", certificate: "" },
   { label: "Import Export Code (IEC)",    number: "", certificate: "" },
-  { label: "Udyam (MSME) registration",   number: "UDYAM-DL-05-0017529", certificate: "" },
+  { label: "Udyam (MSME) registration",   number: "UDYAM-DL-05-0017529 · registered since 2022", certificate: "" },
   { label: "APEDA (RCMC)",                number: "", certificate: "" },
   { label: "Spices Board of India",       number: "", certificate: "" },
   { label: "FSSAI licence",               number: "", certificate: "" }
