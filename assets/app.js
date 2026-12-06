@@ -277,7 +277,7 @@ var COMPANY = {
 var REGISTRATIONS = [
   { label: "GST registration",            number: "", certificate: "" },
   { label: "Import Export Code (IEC)",    number: "", certificate: "" },
-  { label: "Udyam (MSME) registration",   number: "UDYAM-DL-05-0017529 · registered since 2022", certificate: "" },
+  { label: "Udyam (MSME) registration",   number: "UDYAM-DL-05-0017529 · registered since 2022", certificate: "/assets/udyam-certificate.webp", thumb: "/assets/udyam-certificate-thumb.webp" },
   { label: "APEDA (RCMC)",                number: "", certificate: "" },
   { label: "Spices Board of India",       number: "", certificate: "" },
   { label: "FSSAI licence",               number: "", certificate: "" }
@@ -288,7 +288,8 @@ var REGISTRATIONS = [
   if (filled.length) {
     setHTML("reg-grid", "") ; document.getElementById("reg-grid") && (document.getElementById("reg-grid").innerHTML = filled.map(function (r) {
       return '<div class="reg"><div class="seal-ic">' + icon + '</div><div><b>' + esc(r.label) + '</b><span>' + esc(r.number) + '</span>' +
-        (r.certificate ? '<a href="' + esc(r.certificate) + '" target="_blank" rel="noopener">View certificate</a>' : '') + '</div></div>';
+        (r.certificate ? '<a href="' + esc(r.certificate) + '" target="_blank" rel="noopener">View certificate</a>' : '') +
+        (r.thumb ? '<a href="' + esc(r.certificate) + '" target="_blank" rel="noopener" style="display:block;margin-top:10px"><img src="' + esc(r.thumb) + '" alt="' + esc(r.label) + ' certificate" width="160" height="224" loading="lazy" style="width:160px;height:auto;border:1px solid var(--line);border-radius:6px"></a>' : '') + '</div></div>';
     }).join(""));
     document.getElementById("reg-section").hidden = false;
   }
