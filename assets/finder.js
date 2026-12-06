@@ -65,7 +65,7 @@
   function logMiss(q) {
     try {
       var body = "form-name=product-search-miss&query=" + encodeURIComponent(q.slice(0, 80)) + "&page=" + encodeURIComponent(location.pathname);
-      fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body }).catch(function () {});
+      fetch("/", { method: "POST", keepalive: true, headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body }).catch(function () {});
     } catch (e) {}
   }
   roots.forEach(function (root) {

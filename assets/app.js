@@ -331,19 +331,34 @@ var TESTIMONIALS = [
     v("f-country") ? "Country: " + v("f-country") : "", "Product category: " + v("f-cat"),
     v("f-qty") ? "Quantity: " + v("f-qty") : "", "Service: " + v("f-svc"),
     v("f-date") ? "Needed by: " + v("f-date") : "", v("f-price") ? "Target price: " + v("f-price") : "", v("f-msg") ? "Details: " + v("f-msg") : ""];
+  var url = waLink(lines.filter(function (l, i) { return l || i === 1; }).join("\n"));
+  var form = this, btn = form.querySelector('[type="submit"]');
+  if (form.dataset.sending) return;
+  form.dataset.sending = "1"; if (btn) btn.disabled = true;
+  status.className = "note";
+  status.textContent = "Sending your enquiry…";
+  /* Wait until the POST reaches the server (max 2.5 s) before opening WhatsApp,
+     so phones don't kill the request when the WhatsApp app takes over. */
+  var posted;
   try {
     var d = {"form-name":"quote", name:v("f-name"), company:v("f-company"), email:v("f-email"), country:v("f-country"), category:v("f-cat"), qty:v("f-qty"), service:v("f-svc"), date:v("f-date"), price:v("f-price"), msg:v("f-msg")};
-    fetch("/", {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:Object.keys(d).map(function(k){return encodeURIComponent(k)+"="+encodeURIComponent(d[k])}).join("&")}).catch(function(){});
-  } catch (err) {}
-  var url = waLink(lines.filter(function (l, i) { return l || i === 1; }).join("\n"));
-  status.className = "sent";
-  status.innerHTML = "";
-  status.appendChild(document.createTextNode("Thank you, " + v("f-name") + ". Your enquiry is ready. Tap the button to send it to us on WhatsApp."));
-  var a = document.createElement("a");
-  a.className = "btn btn-green wa-send"; a.href = url; a.target = "_blank"; a.rel = "noopener";
-  a.textContent = "Open WhatsApp and send";
-  status.appendChild(document.createElement("br")); status.appendChild(a);
-  var w = null; try { w = window.open(url, "_blank", "noopener"); } catch (err) {}
+    posted = fetch("/", {method:"POST", keepalive:true, headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:Object.keys(d).map(function(k){return encodeURIComponent(k)+"="+encodeURIComponent(d[k])}).join("&")}).catch(function(){});
+  } catch (err) { posted = Promise.resolve(); }
+  var done = false;
+  function openWA() {
+    if (done) return; done = true;
+    delete form.dataset.sending; if (btn) btn.disabled = false;
+    status.className = "sent";
+    status.innerHTML = "";
+    status.appendChild(document.createTextNode("Thank you, " + v("f-name") + ". Your enquiry is ready. Tap the button to send it to us on WhatsApp."));
+    var a = document.createElement("a");
+    a.className = "btn btn-green wa-send"; a.href = url; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = "Open WhatsApp and send";
+    status.appendChild(document.createElement("br")); status.appendChild(a);
+    try { window.open(url, "_blank", "noopener"); } catch (err) {}
+  }
+  posted.then(openWA, openWA);
+  setTimeout(openWA, 2500);
 });
 
 /* Buyer Toolkit dropdown: close when clicking outside or pressing Escape */

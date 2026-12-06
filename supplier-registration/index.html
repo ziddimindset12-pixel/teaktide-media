@@ -263,7 +263,7 @@
     if(!helpful&&!msg&&!rating){document.getElementById("fbMsg").focus();return}
     var d={"form-name":"feedback",rating:rating,helpful:helpful,page:location.pathname,message:msg,email:document.getElementById("fbEmail").value.trim(),country:document.getElementById("fbCountry").value.trim()};
     var body=Object.keys(d).map(function(k){return encodeURIComponent(k)+"="+encodeURIComponent(d[k])}).join("&");
-    fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body}).catch(function(){});
+    fetch("/",{method:"POST",keepalive:true,headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body}).catch(function(){});
     set("sent");
     document.getElementById("fbBody").innerHTML='<h4>Thank you!</h4><p class="fb-ok">Your feedback helps us improve.</p><p>Worked with us? <a href="https://g.page/r/Cd3crS6MvFusEBI/review" target="_blank" rel="noopener">Review us on Google</a> · Need help sourcing? <a href="https://wa.me/917042367845" target="_blank" rel="noopener">WhatsApp us</a></p>';
     setTimeout(function(){card.classList.remove("on");tab.style.display=""},3500);
@@ -311,7 +311,7 @@
   </div>
 </footer>
 
-<script src="/assets/app.js?v=20261206c"></script>
+<script src="/assets/app.js?v=20261206d"></script>
 
 
 
@@ -329,7 +329,7 @@ if(g("phone").replace(/\D/g,"").length<10){st.style.color="#a33";st.textContent=
 var d={"form-name":"supplier","bot-field":document.getElementById("sr-bot").value,page:location.pathname};
 ids.forEach(function(i){d[i]=g(i)});d.gst=gst;
 var btn=f.querySelector("button[type=submit]");btn.disabled=true;st.style.color="";st.textContent="Sending...";
-fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:Object.keys(d).map(function(k){return encodeURIComponent(k)+"="+encodeURIComponent(d[k])}).join("&")})
+fetch("/",{method:"POST",keepalive:true,headers:{"Content-Type":"application/x-www-form-urlencoded"},body:Object.keys(d).map(function(k){return encodeURIComponent(k)+"="+encodeURIComponent(d[k])}).join("&")})
 .then(function(r){if(!r.ok)throw 0;document.getElementById("sr-box").innerHTML='<h2 style="margin-top:0">Thank you for registering</h2><p>We have received your details. Our team will review them and contact you within three to five working days if your products match our buyers\' needs.</p><p>For anything urgent, WhatsApp us on <a href="https://wa.me/917042367845" target="_blank" rel="noopener">+91 70423 67845</a>.</p>';document.getElementById("sr-box").scrollIntoView({behavior:"smooth",block:"start"});})
 .catch(function(){btn.disabled=false;st.style.color="#a33";st.textContent="Sorry, something went wrong. Please try again, or WhatsApp us on +91 70423 67845.";});
 });})();

@@ -242,7 +242,7 @@
     if(!helpful&&!msg&&!rating){document.getElementById("fbMsg").focus();return}
     var d={"form-name":"feedback",rating:rating,helpful:helpful,page:location.pathname,message:msg,email:document.getElementById("fbEmail").value.trim(),country:document.getElementById("fbCountry").value.trim()};
     var body=Object.keys(d).map(function(k){return encodeURIComponent(k)+"="+encodeURIComponent(d[k])}).join("&");
-    fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body}).catch(function(){});
+    fetch("/",{method:"POST",keepalive:true,headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body}).catch(function(){});
     set("sent");
     document.getElementById("fbBody").innerHTML='<h4>Thank you!</h4><p class="fb-ok">Your feedback helps us improve.</p><p>Worked with us? <a href="https://g.page/r/Cd3crS6MvFusEBI/review" target="_blank" rel="noopener">Review us on Google</a> · Need help sourcing? <a href="https://wa.me/917042367845" target="_blank" rel="noopener">WhatsApp us</a></p>';
     setTimeout(function(){card.classList.remove("on");tab.style.display=""},3500);
@@ -290,7 +290,7 @@
   </div>
 </footer>
 
-<script src="/assets/app.js?v=20261206c"></script>
+<script src="/assets/app.js?v=20261206d"></script>
 
 
 
