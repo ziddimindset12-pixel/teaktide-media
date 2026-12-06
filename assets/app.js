@@ -291,15 +291,15 @@ var REGISTRATIONS = [
         (r.certificate ? '<a href="' + esc(r.certificate) + '" target="_blank" rel="noopener">View certificate</a>' : '') +
         (r.thumb ? '<a href="' + esc(r.certificate) + '" target="_blank" rel="noopener" style="display:block;margin-top:10px"><img src="' + esc(r.thumb) + '" alt="' + esc(r.label) + ' certificate" width="160" height="224" loading="lazy" style="width:160px;height:auto;border:1px solid var(--line);border-radius:6px"></a>' : '') + '</div></div>';
     }).join(""));
-    document.getElementById("reg-section").hidden = false;
+    var rs = document.getElementById("reg-section"); if (rs) rs.hidden = false;
   }
   if (COMPANY.legalName) {
-    document.getElementById("legal-name").textContent = COMPANY.legalName;
-    document.getElementById("reg-company").textContent = COMPANY.legalName + (COMPANY.address ? " · " + COMPANY.address : "");
+    var ln = document.getElementById("legal-name"); if (ln) ln.textContent = COMPANY.legalName;
+    var rc = document.getElementById("reg-company"); if (rc) rc.textContent = COMPANY.legalName + (COMPANY.address ? " · " + COMPANY.address : "");
   }
   var ids = REGISTRATIONS.filter(function (r) { return r.number && /GST|IEC/.test(r.label); })
     .map(function (r) { return (r.label.indexOf("GST") > -1 ? "GSTIN " : "IEC ") + r.number; });
-  if (ids.length) document.getElementById("legal-ids").textContent = " · " + ids.join(" · ");
+  var li = document.getElementById("legal-ids"); if (ids.length && li) li.textContent = " · " + ids.join(" · ");
 })();
 
 
@@ -312,7 +312,7 @@ var TESTIMONIALS = [
   setHTML("testi-grid", TESTIMONIALS.map(function (t) {
     return '<figure class="testi" style="margin:0"><q>' + esc(t.quote) + '</q><figcaption class="who"><b>' + esc(t.name) + '</b>' + esc(t.role) + (t.country ? ' · ' + esc(t.country) : '') + '</figcaption></figure>';
   }).join(""));
-  document.getElementById("testi-section").hidden = false;
+  var ts = document.getElementById("testi-section"); if (ts) ts.hidden = false;
 })();
 
 (document.getElementById("quote") || document.createElement("form")).addEventListener("submit", function (e) {
