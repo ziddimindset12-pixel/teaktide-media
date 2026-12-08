@@ -56,3 +56,9 @@ Check on a phone width (390px) and desktop before pushing. Verify live pages wit
 - Pages with no English twin go through lang_solo.solo() (self hreflang only); list in solo_pages.json.
 - After adding pairs to lang_pairs.json always run lang_cluster.py. Footer language list lives in every page (search for lang="pl">Polski).
 - Korean pages get word-break:keep-all from lang_common.page().
+
+## 8 Dec 2026 — batch 14 (competitor roadmap P1)
+- New service pages (builder `seo/build_v14.py`, content `seo/posts_v14.py`, template = quality-inspection-india with Short answer box, Article + Service + FAQ schema): /buying-house-in-india/, /sourcing-company-in-india/, /factory-audit-india/. Linked from footer "SOURCING IN INDIA" list on every page, services page (#svc-pages) and quality-inspection Related line.
+- /quality-inspection-india/ upgraded for pre-shipment inspection (H1, Short answer, #psi-steps section) instead of a duplicate PSI page.
+- Guides: /blog/import-from-india-to-mexico/, /blog/fenugreek-seed-suppliers-india/, /blog/coriander-seed-suppliers-india/. Cache-bust ?v=20261208a.
+- Roadmap next: P2 Alibaba alternative, China plus one, India vs China service page.
