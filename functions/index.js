@@ -3,7 +3,7 @@
 // the Make webhook. GET requests to "/" are not handled here and fall through
 // to the static homepage.
 // The webhook address should live in the Cloudflare secret MAKE_HOOK.
-// The fallback below is only used until that secret is set.
+// The fallback below is only used if that secret is missing (set 8 Dec 2026).
 const FALLBACK_HOOK = "https://hook.eu1.make.com/t8a2ppbsqv4qedatlk2f3qw8qy2xan86";
 const FORMS = new Set(["quote", "feedback", "product-search-miss", "checklist", "supplier"]);
 
