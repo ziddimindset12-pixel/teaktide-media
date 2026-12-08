@@ -1,6 +1,30 @@
 // Send every www. request to the main address (no www) with a permanent 301,
 // keeping the path and query. All other requests continue as normal.
+// Basic security headers added to every response (set here because the
+// _headers file does not cover responses that pass through Functions).
+const SECURITY_HEADERS = {
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "SAMEORIGIN",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Strict-Transport-Security": "max-age=31536000",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+};
+
+function withSecurityHeaders(res) {
+  try {
+    const out = new Response(res.body, res);
+    for (const [k, v] of Object.entries(SECURITY_HEADERS)) out.headers.set(k, v);
+    return out;
+  } catch (e) {
+    return res;
+  }
+}
+
 export async function onRequest(context) {
+  return withSecurityHeaders(await handle(context));
+}
+
+async function handle(context) {
   const url = new URL(context.request.url);
   if (url.hostname === "www.teakandtidesourcing.com") {
     url.hostname = "teakandtidesourcing.com";

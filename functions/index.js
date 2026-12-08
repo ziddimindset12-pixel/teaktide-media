@@ -2,10 +2,13 @@
 // product-search-miss, checklist, supplier) that used to go to Netlify Forms, and forwards them to
 // the Make webhook. GET requests to "/" are not handled here and fall through
 // to the static homepage.
-const HOOK = "https://hook.eu1.make.com/t8a2ppbsqv4qedatlk2f3qw8qy2xan86";
+// The webhook address should live in the Cloudflare secret MAKE_HOOK.
+// The fallback below is only used until that secret is set.
+const FALLBACK_HOOK = "https://hook.eu1.make.com/t8a2ppbsqv4qedatlk2f3qw8qy2xan86";
 const FORMS = new Set(["quote", "feedback", "product-search-miss", "checklist", "supplier"]);
 
-export async function onRequestPost({ request }) {
+export async function onRequestPost({ request, env }) {
+  const HOOK = (env && env.MAKE_HOOK) || FALLBACK_HOOK;
   try {
     const raw = await request.text();
     if (raw.length > 20000) return new Response("Too large", { status: 413 });
