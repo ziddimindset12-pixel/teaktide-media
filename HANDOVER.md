@@ -62,3 +62,9 @@ Check on a phone width (390px) and desktop before pushing. Verify live pages wit
 - /quality-inspection-india/ upgraded for pre-shipment inspection (H1, Short answer, #psi-steps section) instead of a duplicate PSI page.
 - Guides: /blog/import-from-india-to-mexico/, /blog/fenugreek-seed-suppliers-india/, /blog/coriander-seed-suppliers-india/. Cache-bust ?v=20261208a.
 - Roadmap next: P2 Alibaba alternative, China plus one, India vs China service page.
+
+## 11 Dec 2026 — batch 15 (competitor roadmap P2)
+- Service pages (builder `seo/build_v15.py`, content `seo/posts_v15.py`, same template as batch 14): /alibaba-alternative-india/, /china-plus-one-sourcing-india/ — footer list, services #svc-pages, sourcing/buying agent pages, and a link block in /blog/sourcing-from-india-vs-china/ (that blog stays the India-vs-China page; no separate service page).
+- Guides: /blog/import-from-india-to-brazil/, /blog/import-from-india-to-poland/ (English, solo; pt/pl versions exist but are not hreflang-paired), /blog/raisin-suppliers-india/, /blog/cushion-cover-manufacturers-india/. Cache-bust ?v=20261211a.
+- Tables in posts_v15 use a wrapper so the first column wraps on phones (long first-cell labels otherwise push columns off-screen).
+- Roadmap next: P3 CBM / container load calculator and landed cost calculator.
