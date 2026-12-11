@@ -221,6 +221,15 @@ var TITLES = { "blog-cushion-covers": "Cushion Cover Manufacturers in India | Te
 var mnav = document.getElementById("mobile-nav"), mbtn = document.getElementById("menu-btn");
 function route() {
   var h = location.hash ? location.hash.slice(1) : (window.PAGE_VIEW || "home");
+  /* In-page anchors (e.g. table of contents links on guides): scroll to the heading instead of switching view */
+  var anchor = null;
+  if (location.hash && VIEWS.indexOf(h) < 0 && !CATS.some(function (c) { return c.id === h; })) {
+    var tgt = null; try { tgt = document.getElementById(decodeURIComponent(h)); } catch (err) {}
+    if (tgt && !tgt.hasAttribute("data-view")) {
+      var holder = tgt.closest("[data-view]");
+      if (!holder || holder.classList.contains("on")) { anchor = tgt; h = holder ? holder.getAttribute("data-view") : (window.PAGE_VIEW || "home"); }
+    }
+  }
   var cat = CATS.filter(function (c) { return c.id === h; })[0];
   var view = cat ? "product" : ((VIEWS.indexOf(h) > -1 || (/^[a-z0-9-]+$/.test(h) && document.querySelector('[data-view="' + h + '"]'))) ? h : "home");
   if (cat) renderProduct(cat);
@@ -233,7 +242,7 @@ function route() {
   mnav.hidden = true; mbtn.setAttribute("aria-expanded", "false");
   document.title = (cat && TITLES[cat.id]) || TITLES[view] || (cat ? cat.name + " from India | Teak & Tide Sourcing" : (window.PAGE_TITLE || "Teak & Tide Sourcing"));
   pathFix();
-  window.scrollTo(0, 0);
+  if (anchor) anchor.scrollIntoView(); else window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
 mbtn.addEventListener("click", function () {

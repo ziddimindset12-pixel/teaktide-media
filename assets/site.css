@@ -590,3 +590,7 @@ ol.timeline li:nth-child(2) { transition-delay: .4s; } ol.timeline li:nth-child(
   .ok-check circle, .ok-check path { stroke-dashoffset: 0; }
   .mo ol.timeline.rv-tl li { opacity: 1; transform: none; }
 }
+
+/* jump links from table of contents land below the sticky header */
+.article h2[id]{scroll-margin-top:96px}
+.toc-box a{color:#0c3326}
