@@ -386,6 +386,7 @@ var TESTIMONIALS = [
       return;
     }
     status.className = "sent";
+    try { if (window.gtag) gtag("event", "generate_lead", {form_name: "quote"}); } catch (e) {}
     var p1 = document.createElement("p"); p1.style.margin = "0 0 8px";
     p1.textContent = "Thank you, " + who + ". We have received your enquiry and will reply by email within 24 hours.";
     var p2 = document.createElement("p"); p2.style.margin = "0";
