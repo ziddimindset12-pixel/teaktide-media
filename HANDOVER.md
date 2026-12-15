@@ -68,3 +68,11 @@ Check on a phone width (390px) and desktop before pushing. Verify live pages wit
 - Guides: /blog/import-from-india-to-brazil/, /blog/import-from-india-to-poland/ (English, solo; pt/pl versions exist but are not hreflang-paired), /blog/raisin-suppliers-india/, /blog/cushion-cover-manufacturers-india/. Cache-bust ?v=20261211a.
 - Tables in posts_v15 use a wrapper so the first column wraps on phones (long first-cell labels otherwise push columns off-screen).
 - Roadmap next: P3 CBM / container load calculator and landed cost calculator.
+
+## 15 Dec 2026 — batch 16 (list A1 items 1–5)
+- New: /indiamart-supplier-verification/ (service template), /blog/moq-indian-suppliers-guide/ (with inline MOQ calculator), /blog/payment-terms-with-indian-suppliers/, /blog/india-vs-vietnam-home-textiles/. Run order: `build_v16.py` → `upgrade_v16.py` → `toolkit/toollinks.py` → `add_toc.py /home/claude/site3`. Cache-bust ?v=20261215a.
+- Upgraded by `upgrade_v16.py`: /quality-inspection-india/ (third-party / PSI / QC company terms, AQL table), US tariffs guide (interim deal of 14 Dec 2026: announced, not in force), Malaysia guide (title, trade data, duty averages, worked cost).
+- `qa/formtest.py` is now saved here: copy `qa/` to /home/claude/qa. Runs locally, POSTs are intercepted.
+- Numbers animate in tool outputs, so wait ~2.5 s in Playwright before reading them.
+- US facts to re-check next run: final India–US text and rate; EU–India signing (16 Dec).
+- Next: A1 items 6 (India vs Bangladesh), 7 (India vs Turkey), 8 (separate calculator pages), 10 (Canada page).

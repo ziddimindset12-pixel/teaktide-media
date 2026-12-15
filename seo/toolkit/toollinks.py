@@ -14,7 +14,7 @@ def pick(rel):
         if any(k in rel for k in make_kw): return MAKE
         return GEN
     if rel in ("sourcing-agent-in-india", "buying-agent-in-india", "purchasing-agent-in-india", "procurement-services-india", "sourcing-agency-delhi", "export-sourcing-agent-india", "product-sourcing-india", "trusted-sourcing-agent-india"): return ["pf", "duty", "quote", "time"]
-    if rel in ("quality-inspection-india", "supplier-verification-india"): return ["aql", "docs", "quote", "hol"]
+    if rel in ("quality-inspection-india", "supplier-verification-india", "indiamart-supplier-verification"): return ["aql", "docs", "quote", "hol"]
     if rel in ("low-moq-sourcing-india", "private-label-manufacturing-india", "amazon-fba-prep-india", "ethical-sourcing-india"): return ["quote", "aql", "time", "land"]
     if rel == "ddp-shipping-from-india": return ["inco", "duty", "docs", "land"]
     return None
