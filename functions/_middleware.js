@@ -10,10 +10,12 @@ const SECURITY_HEADERS = {
   "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
 };
 
-function withSecurityHeaders(res) {
+function withSecurityHeaders(res, embeddable) {
   try {
     const out = new Response(res.body, res);
     for (const [k, v] of Object.entries(SECURITY_HEADERS)) out.headers.set(k, v);
+    // /embed/ pages are widgets that other websites show in an iframe.
+    if (embeddable) out.headers.delete("X-Frame-Options");
     return out;
   } catch (e) {
     return res;
@@ -21,7 +23,8 @@ function withSecurityHeaders(res) {
 }
 
 export async function onRequest(context) {
-  return withSecurityHeaders(await handle(context));
+  const embeddable = new URL(context.request.url).pathname.startsWith("/embed/");
+  return withSecurityHeaders(await handle(context), embeddable);
 }
 
 async function handle(context) {

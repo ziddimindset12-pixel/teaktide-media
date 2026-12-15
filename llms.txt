@@ -33,6 +33,7 @@ Categories: spices, dry fruits and nuts (cashew, makhana), Ayurvedic herbs, agri
 ## Free tools and resources
 - [Buyer Toolkit: 16 Free India Import Tools](https://teakandtidesourcing.com/buyer-toolkit/): Hub of free tools for overseas buyers sourcing from India: duty checker, HS codes, AQL, landed cost, calendars, quote comparison and more.
 - [Import Duty Checker: India to Your Country](https://teakandtidesourcing.com/import-duty-checker/): Trade agreement status, extra tariffs and import VAT/GST for goods from India into the USA, UK, EU, Canada, Australia, New Zealand, UAE, Saudi Arabia, Qatar, Singapore, Malaysia and South Africa.
+- [Embed the India Import Duty Checker](https://teakandtidesourcing.com/buyer-toolkit/embed/): Copy-paste code to add the duty checker to a chamber, trade centre, broker or blog page.
 - [HS Code Finder for Products from India](https://teakandtidesourcing.com/hs-code-finder-india/): Search 1,721 six-digit HS 2022 codes for food, spices, herbs, leather, textiles, clothing, rugs, handicrafts and home goods, including common Hindi product names.
 - [AQL Sample Size Calculator](https://teakandtidesourcing.com/aql-calculator/): ISO 2859-1 normal single sampling: sample size and accept/reject numbers for critical, major and minor defects.
 - [India Crop and Harvest Calendar](https://teakandtidesourcing.com/india-crop-calendar/): Harvest windows and best buying months for Indian spices, rice, pulses, herbs, nuts, produce, coffee, tea, cotton and jute.
