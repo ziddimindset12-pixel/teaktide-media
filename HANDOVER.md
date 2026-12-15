@@ -76,3 +76,7 @@ Check on a phone width (390px) and desktop before pushing. Verify live pages wit
 - Numbers animate in tool outputs, so wait ~2.5 s in Playwright before reading them.
 - US facts to re-check next run: final India–US text and rate; EU–India signing (16 Dec).
 - Next: A1 items 6 (India vs Bangladesh), 7 (India vs Turkey), 8 (separate calculator pages), 10 (Canada page).
+
+## 15 Dec 2026 — embeddable duty checker
+- Widget `/embed/import-duty-checker/` (noindex, framable by any site: `functions/_middleware.js` drops X-Frame-Options for `/embed/` only) and `/buyer-toolkit/embed/` (copy-paste code). Builder: `seo/toolkit/build_embed.py <site dir>`.
+- Duty data now lives ONLY in `/assets/duty-checker.js` (main tool + widget). For fact updates edit that file, change `UPDATED`, bump its `?v=` in `import-duty-checker/` and `embed/import-duty-checker/`. Do not re-run `t_duty.py` (its data is older and it would put the script back inline).
