@@ -80,3 +80,9 @@ Check on a phone width (390px) and desktop before pushing. Verify live pages wit
 ## 15 Dec 2026 — embeddable duty checker
 - Widget `/embed/import-duty-checker/` (noindex, framable by any site: `functions/_middleware.js` drops X-Frame-Options for `/embed/` only) and `/buyer-toolkit/embed/` (copy-paste code). Builder: `seo/toolkit/build_embed.py <site dir>`.
 - Duty data now lives ONLY in `/assets/duty-checker.js` (main tool + widget). For fact updates edit that file, change `UPDATED`, bump its `?v=` in `import-duty-checker/` and `embed/import-duty-checker/`. Do not re-run `t_duty.py` (its data is older and it would put the script back inline).
+
+## 18 Dec 2026 — batch 17 (A1 items 6, 7 and part of 8)
+- New: /blog/india-vs-bangladesh-apparel/, /blog/india-vs-turkey-rugs-apparel/, /cbm-calculator/, /landed-cost-calculator/ (service template + forms reusing /assets/tools.js; `tool=True` in posts_v17 adds the script). /free-tools/ stays the hub (links to both). Buyer Toolkit menu (menu2.py) and hub cards now point to the new calculator pages. Run order: `build_v17.py` → `upgrade_v17.py` → `toolkit/menu2.py` → `toolkit/toollinks.py` → `add_toc.py`. Cache-bust ?v=20261218a.
+- Upgrades: Canada CEPA concluded 12 Dec 2026 (not signed/in force) on /blog/products-to-import-from-india-to-canada-2027/ and /blog/import-from-india-to-canada/ (new titles, FAQ, sources); /blog/best-products-to-import-from-india/ title ≤60 + FAQ.
+- Careful: when editing TITLES in app.js, limit the regex to the `var TITLES` line (the same key appears first in PATHS).
+- Next: GSM calculator page (/gsm-calculator/), Canada buyer page (A1 item 10), then A2 list.
