@@ -86,3 +86,9 @@ Check on a phone width (390px) and desktop before pushing. Verify live pages wit
 - Upgrades: Canada CEPA concluded 12 Dec 2026 (not signed/in force) on /blog/products-to-import-from-india-to-canada-2027/ and /blog/import-from-india-to-canada/ (new titles, FAQ, sources); /blog/best-products-to-import-from-india/ title ≤60 + FAQ.
 - Careful: when editing TITLES in app.js, limit the regex to the `var TITLES` line (the same key appears first in PATHS).
 - Next: GSM calculator page (/gsm-calculator/), Canada buyer page (A1 item 10), then A2 list.
+
+## 22 Dec 2026 — batch 18 (A1 items 8 + 10 done; A2 item 11 and 12 started)
+- New (service template, `posts_v18.py` / `build_v18.py`, per-page Related line via `rel=`): /gsm-calculator/ (uses /assets/tools.js), /unit-price-converter/ (inline script), /rfq-template-indian-suppliers/ (copy button), /sourcing-from-india-for-canadian-buyers/, cluster pages /sourcing-from-jaipur/ and /sourcing-from-panipat/ (Moradabad is already covered by /blog/brass-handicrafts-moradabad/ — upgrade that instead of a new page).
+- `upgrade_v18.py`: home page section C1 done (byline under H1, short answer after stats strip, #home-guide block with duty/roles/documents tables, 6 FAQ + FAQPage + WebPage author/dateModified; hero, forms, CTAs untouched); USA 2027 + South Africa CTR titles and depth (`retoc()` drops TOC/ids so add_toc.py rebuilds); crop calendar title; duty-checker.js EU signed 16 Dec / Canada CEPA concluded (UPDATED 22 Dec).
+- Toolkit now 19 tools ("All 19 tools →"); menu2.py lists GSM, unit converter, RFQ. Run order: build_v18 → upgrade_v18 → toolkit/menu2.py → toolkit/toollinks.py → add_toc.py. Cache-bust ?v=20261222b.
+- Next: section C2 /buying-agent-in-india/; A2 item 11 rest (shipping time estimator, sourcing cost estimator, inspection report template, QC checklists, supplier audit checklist); more cluster pages (Bhadohi, Tiruppur, Agra, Kanpur…).
