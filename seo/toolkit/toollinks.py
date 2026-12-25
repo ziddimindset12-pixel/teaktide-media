@@ -26,7 +26,7 @@ for p in ROOT.rglob("index.html"):
     t = p.read_text()
     if "<!-- TOOLS -->" in t: continue
     links = " ".join(f'<a href="{T[k][0]}" style="display:inline-block;margin:4px 6px 4px 0;padding:7px 12px;border:1px solid #c4924a;border-radius:999px;text-decoration:none;font-size:14px;color:#0c3326;background:#fff">{T[k][1]}</a>' for k in keys)
-    blk = f'<!-- TOOLS --><div style="margin:26px 0;padding:16px 18px;border-radius:14px;background:#f4f1e8;border:1px solid rgba(12,51,38,.12)"><strong style="display:block;color:#0c3326;margin-bottom:6px">Free tools for this</strong>{links}<a href="/buyer-toolkit/" style="display:inline-block;margin:4px 0;padding:7px 4px;font-size:14px;color:#a8742c;font-weight:600">All 19 tools →</a></div>'
+    blk = f'<!-- TOOLS --><div style="margin:26px 0;padding:16px 18px;border-radius:14px;background:#f4f1e8;border:1px solid rgba(12,51,38,.12)"><strong style="display:block;color:#0c3326;margin-bottom:6px">Free tools for this</strong>{links}<a href="/buyer-toolkit/" style="display:inline-block;margin:4px 0;padding:7px 4px;font-size:14px;color:#a8742c;font-weight:600">All 21 tools →</a></div>'
     m = re.search(r'<h2>Frequently asked questions</h2>', t)
     if not m: m = re.search(r'<div class="cta-inline">', t)
     if not m: continue
