@@ -610,3 +610,7 @@ ol.timeline li:nth-child(2) { transition-delay: .4s; } ol.timeline li:nth-child(
 .ph-frame::after{z-index:2}
 .card:hover .ph-frame .ph-img,.card:focus-visible .ph-frame .ph-img{transform:scale(1.05)}
 .prod-hero .ph-frame{margin:0;height:100%}.prod-hero .ph-frame .art{height:100%}
+
+.step-ph{margin:4px 0 14px;border-radius:12px;overflow:hidden;border:1px solid var(--gold-line);background:#0c3326}
+.step-ph img{display:block;width:100%;height:clamp(170px,24vw,260px);object-fit:cover}
+@media (max-width:900px){.step-ph{grid-column:1/-1!important;margin-top:12px}}
