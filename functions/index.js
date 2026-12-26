@@ -1,10 +1,10 @@
 // Cloudflare Pages Function: receives the site's form POSTs (quote, feedback,
-// product-search-miss, checklist, supplier) that used to go to Netlify Forms, and forwards them to
+// product-search-miss, checklist, supplier, partner) that used to go to Netlify Forms, and forwards them to
 // the Make webhook. GET requests to "/" are not handled here and fall through
 // to the static homepage.
 // The Make webhook address is kept in the Cloudflare secret MAKE_HOOK
 // (Pages project settings > Variables and secrets), never in this file.
-const FORMS = new Set(["quote", "feedback", "product-search-miss", "checklist", "supplier"]);
+const FORMS = new Set(["quote", "feedback", "product-search-miss", "checklist", "supplier", "partner"]);
 
 export async function onRequestPost({ request, env }) {
   const HOOK = env && env.MAKE_HOOK;
