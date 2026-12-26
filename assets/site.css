@@ -594,3 +594,13 @@ ol.timeline li:nth-child(2) { transition-delay: .4s; } ol.timeline li:nth-child(
 /* jump links from table of contents land below the sticky header */
 .article h2[id]{scroll-margin-top:96px}
 .toc-box a{color:#0c3326}
+
+/* photos (Pexels, free licence) */
+.tt-photo{margin:0 0 26px;border-radius:14px;overflow:hidden;border:1px solid var(--gold-line);box-shadow:0 10px 30px rgba(12,51,38,.12);background:#0c3326}
+.tt-photo img{display:block;width:100%;height:clamp(190px,30vw,340px);object-fit:cover}
+.tt-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tt-gallery figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--gold-line);background:#fff}
+.tt-gallery img{display:block;width:100%;height:190px;object-fit:cover;background:#0c3326}
+.tt-gallery figcaption{padding:10px 12px;font-size:.9rem;font-weight:600;color:var(--tide)}
+.tt-gallery figcaption span{color:var(--teak);margin-right:6px}
+@media (max-width:760px){.tt-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.tt-gallery img{height:130px}}
