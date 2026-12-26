@@ -614,3 +614,8 @@ ol.timeline li:nth-child(2) { transition-delay: .4s; } ol.timeline li:nth-child(
 .step-ph{margin:4px 0 14px;border-radius:12px;overflow:hidden;border:1px solid var(--gold-line);background:#0c3326}
 .step-ph img{display:block;width:100%;height:clamp(170px,24vw,260px);object-fit:cover}
 @media (max-width:900px){.step-ph{grid-column:1/-1!important;margin-top:12px}}
+
+.post-ph{display:block;margin:-2px 0 10px;border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:#0c3326}
+.post-ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .post-ph img{transform:scale(1.05)}
+.svc-ph{margin:0 0 14px}
