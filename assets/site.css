@@ -604,3 +604,9 @@ ol.timeline li:nth-child(2) { transition-delay: .4s; } ol.timeline li:nth-child(
 .tt-gallery figcaption{padding:10px 12px;font-size:.9rem;font-weight:600;color:var(--tide)}
 .tt-gallery figcaption span{color:var(--teak);margin-right:6px}
 @media (max-width:760px){.tt-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.tt-gallery img{height:130px}}
+
+.ph-frame{margin-bottom:6px}
+.ph-frame .ph-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;transition:transform .6s cubic-bezier(.2,.7,.2,1);z-index:1}
+.ph-frame::after{z-index:2}
+.card:hover .ph-frame .ph-img,.card:focus-visible .ph-frame .ph-img{transform:scale(1.05)}
+.prod-hero .ph-frame{margin:0;height:100%}.prod-hero .ph-frame .art{height:100%}
