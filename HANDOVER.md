@@ -98,3 +98,9 @@ Check on a phone width (390px) and desktop before pushing. Verify live pages wit
 - `upgrade_v19.py`: section C2 /buying-agent-in-india/ DONE (byline + Updated 25 Dec, short answer, step/timeline, payments, regions and duty tables, official links, 6 FAQ + Article/Service schema). Careful: the view regex must end at `id="guides-links"...</section></div>` on that page, otherwise the CTA band and feedback widget get cut. US tariffs CTR title + GTRI 40/53/7% estimate; EU FTA duty cuts CTR title.
 - Run order: build_v19 → upgrade_v19 → toolkit/menu2.py → toolkit/toollinks.py → add_toc.py. Cache-bust ?v=20261225b.
 - Next: C3 /product-sourcing-india/; A2 item 11 rest (shipping time estimator needs sourced transit data, sourcing cost estimator, supplier audit checklist); more clusters (Saharanpur, Ludhiana, Surat, Kannauj, Kolkata, Moradabad upgrade).
+
+## 29 Dec 2026 — batch 20 (A2 items 11 and 12; C3)
+- New (service template, `posts_v20.py` / `build_v20.py`): /supplier-audit-checklist/ (copy button), cluster pages /sourcing-from-jodhpur/, /sourcing-from-saharanpur/, /sourcing-from-ludhiana/, /sourcing-from-surat/, /sourcing-from-kannauj/. "All Indian cluster guides" line on every cluster page. Toolkit now 22 tools; hub cards for inspection report template + QC checklists were missing on /buyer-toolkit/ and are back (card() now checks `tk-card" href=` not just href).
+- `upgrade_v20.py`: section C3 /product-sourcing-india/ DONE (byline + Updated 29 Dec, short answer, stage/cost/region tables, rules, IP, official links, 6 FAQ + Article/Service schema; banner + video kept). Malaysia + Mexico guides: CTR titles.
+- Run order: build_v20 → upgrade_v20 → toolkit/menu2.py → toolkit/toollinks.py → add_toc.py. Cache-bust ?v=20261229b.
+- Next: C4 /quality-inspection-india/; A2 item 11 rest (shipping time estimator with sourced transit data, sourcing cost estimator); clusters Kolkata, Mumbai, Chennai, Bengaluru, Ahmedabad, then Karur, Erode, Unjha…
