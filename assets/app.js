@@ -321,6 +321,14 @@ mbtn.addEventListener("click", function () {
   mbtn.setAttribute("aria-expanded", String(!mnav.hidden));
   mbtn.textContent = mnav.hidden ? "Menu" : "Close";
 });
+/* mobile menu: one section open at a time, so the menu stays short */
+document.querySelectorAll("#mobile-nav details.m-dd").forEach(function (d) {
+  d.addEventListener("toggle", function () {
+    if (!d.open) return;
+    document.querySelectorAll("#mobile-nav details.m-dd").forEach(function (o) { if (o !== d) o.open = false; });
+    setTimeout(function () { var r = d.getBoundingClientRect(), n = mnav.getBoundingClientRect(); if (r.top < n.top || r.top > n.top + 120) mnav.scrollTop += r.top - n.top - 8; }, 30);
+  });
+});
 route();
 
 

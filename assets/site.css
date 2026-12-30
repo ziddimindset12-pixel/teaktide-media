@@ -654,3 +654,8 @@ footer.ft2 .ft-dl a::before { content: "↓ "; color: var(--gold-hi); }
 @media (max-width: 640px) { footer.ft2 .ft-dl ul { columns: 1; } }
 .pol-dd .nav-dd-menu { left: auto; right: 0; transform: none; min-width: 330px; }
 .pol-dd .nav-dd-menu a { white-space: normal; line-height: 1.3; }
+/* 31 Dec: long mobile menu scrolls inside itself */
+@media (max-width: 959px) {
+  .mobile-nav:not([hidden]) { max-height: calc(100vh - 76px); max-height: calc(100dvh - 76px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .mobile-nav a, .mobile-nav .m-dd > summary { padding-block: 11px; }
+}
