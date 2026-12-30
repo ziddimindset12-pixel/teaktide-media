@@ -622,3 +622,6 @@ ol.timeline li:nth-child(2) { transition-delay: .4s; } ol.timeline li:nth-child(
 @media (min-width: 1180px) and (max-width: 1439px) { nav.main { gap: 9px; font-size: 0.84rem; } }
 @media (min-width: 960px) and (max-width: 1099px) { nav.main { gap: 7px; font-size: 0.76rem; } }
 @media (min-width: 1180px) and (max-width: 1279px) { nav.main { gap: 7px; font-size: 0.8rem; } }
+/* 31 Dec: longer nav labels on language pages */
+@media (min-width: 960px) and (max-width: 1599px) { html:not([lang|="en"]) nav.main { gap: 8px; font-size: 0.8rem; } html:not([lang|="en"]) header .btn { padding-inline: 14px; } }
+@media (min-width: 960px) and (max-width: 1279px) { html:not([lang|="en"]) nav.main { gap: 6px; font-size: 0.72rem; } }
