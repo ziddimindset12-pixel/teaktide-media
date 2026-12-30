@@ -633,3 +633,14 @@ a.rg b { font-weight: 600; color: var(--tide); font-size: .93rem; }
 a.rg span { font-size: .8rem; color: #6b6b6b; }
 a.rg-buyer { margin-top: 4px; border-top: 1px solid var(--line) !important; border-radius: 0 0 8px 8px !important; }
 a.rg-buyer b { color: #a8742c; font-size: .85rem; }
+/* 31 Dec: organised footer */
+footer.ft2 .wrap { grid-template-columns: 1.35fr repeat(4, 1fr); gap: 28px 32px; }
+footer.ft2 .ft-wide { grid-column: 1 / -1; border-top: 1px solid rgba(238,242,236,0.14); padding-top: 22px; }
+footer.ft2 .ft-wide ul { display: block; columns: 4 200px; column-gap: 32px; }
+footer.ft2 .ft-wide li { break-inside: avoid; margin-bottom: 8px; }
+footer.ft2 .ft-lang { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+footer.ft2 .ft-lang h4 { margin: 0; }
+footer.ft2 .ft-lang p { margin: 0; color: rgba(238,242,236,0.6); line-height: 1.9; }
+footer.ft2 .ft-legal a { color: rgba(238,242,236,0.7); }
+@media (max-width: 1023px) { footer.ft2 .wrap { grid-template-columns: 1fr 1fr 1fr; } footer.ft2 .fb { grid-column: 1 / -1; } }
+@media (max-width: 640px) { footer.ft2 .wrap { grid-template-columns: 1fr 1fr; } footer.ft2 .ft-wide ul { columns: 2 140px; column-gap: 18px; } }
