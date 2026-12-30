@@ -647,3 +647,8 @@ footer.ft2 .ft-legal a { color: rgba(238,242,236,0.7); }
 .about-dd .nav-dd-menu { left: auto; right: 0; transform: none; min-width: 240px; }
 .about-dd .nav-dd-menu a:first-child { color: inherit; font-weight: inherit; border-bottom: 0 !important; margin-bottom: 0; border-radius: 8px; }
 @media (max-width: 860px) { .std-grid { grid-template-columns: 1fr !important; padding: 26px 22px !important; } }
+footer.ft2 .ft-dl { grid-column: 1 / -1; border-top: 1px solid rgba(238,242,236,0.14); padding-top: 22px; }
+footer.ft2 .ft-dl ul { display: block; columns: 3 240px; column-gap: 32px; }
+footer.ft2 .ft-dl li { break-inside: avoid; margin-bottom: 8px; }
+footer.ft2 .ft-dl a::before { content: "↓ "; color: var(--gold-hi); }
+@media (max-width: 640px) { footer.ft2 .ft-dl ul { columns: 1; } }
