@@ -652,3 +652,5 @@ footer.ft2 .ft-dl ul { display: block; columns: 3 240px; column-gap: 32px; }
 footer.ft2 .ft-dl li { break-inside: avoid; margin-bottom: 8px; }
 footer.ft2 .ft-dl a::before { content: "↓ "; color: var(--gold-hi); }
 @media (max-width: 640px) { footer.ft2 .ft-dl ul { columns: 1; } }
+.pol-dd .nav-dd-menu { left: auto; right: 0; transform: none; min-width: 330px; }
+.pol-dd .nav-dd-menu a { white-space: normal; line-height: 1.3; }
