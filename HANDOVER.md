@@ -104,3 +104,11 @@ Check on a phone width (390px) and desktop before pushing. Verify live pages wit
 - `upgrade_v20.py`: section C3 /product-sourcing-india/ DONE (byline + Updated 29 Dec, short answer, stage/cost/region tables, rules, IP, official links, 6 FAQ + Article/Service schema; banner + video kept). Malaysia + Mexico guides: CTR titles.
 - Run order: build_v20 → upgrade_v20 → toolkit/menu2.py → toolkit/toollinks.py → add_toc.py. Cache-bust ?v=20261229b.
 - Next: C4 /quality-inspection-india/; A2 item 11 rest (shipping time estimator with sourced transit data, sourcing cost estimator); clusters Kolkata, Mumbai, Chennai, Bengaluru, Ahmedabad, then Karur, Erode, Unjha…
+
+## 1 Jan 2027 — batch 21 (section D phase 1 starts; C4)
+- New (`posts_v21.py` / `build_v21.py`): cluster pages /sourcing-from-khurja/, /sourcing-from-firozabad/ (D3), state page /sourcing-from-rajasthan/ (D2), blog /blog/chickpea-suppliers-india/, /blog/dry-ginger-suppliers-india/ (D1), /blog/import-from-india-to-denmark/ (D4). P.CLUSTERS = the shared "All Indian cluster guides" line (replaces the old one on every cluster page). GUIDES in app.js got chickpeas + dry ginger.
+- `upgrade_v21.py`: C4 /quality-inspection-india/ DONE (byline + Updated 1 Jan 2027, short answer, 5-stage table, product-check table, lab vs inspection, EIC/NABL links, payment, mistakes, 6 FAQ + Article/Service; agency names removed). Ireland guide CTR title + FTA status fixed + FAQ; IndiaMART page CTR title.
+- Blog list: NO flat cards. After adding posts run `node seo/regen_posts.js /home/claude/site3` (evaluates app.js and rewrites #post-list with renderPostGroups, &amp;-escaped). build_v21 no longer calls add_cards.
+- TOC on non-blog pages: `python3 seo/add_toc_pages.py /home/claude/site3 <slug> <slug>…` (add_toc.py only does /blog/).
+- Form test lives at site-tools `qa/formtest.py`. Run order: build_v21 → upgrade_v21 → regen_posts.js → toolkit/toollinks.py → add_toc.py → add_toc_pages.py. Cache-bust ?v=20270101a.
+- Next: C5 /export-sourcing-agent-india/; D1–D5 phase 1 lists (task prompt), e.g. Varanasi, Mirzapur, Lucknow, Barmer, Bagru & Sanganer; Uttar Pradesh, Gujarat, Tamil Nadu; Norway, Finland; lentils, pigeon peas, millets.
