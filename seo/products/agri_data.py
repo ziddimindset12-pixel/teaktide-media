@@ -161,3 +161,76 @@ dict(slug="dehydrated-onion", name="Dehydrated Onion (Flakes, Minced, Granules &
  chem=[("Total ash","≤ 5.0 %","FSSAI 2.9.28"),("Acid-insoluble ash","≤ 0.5 %","FSSAI 2.9.28"),("Total plate count, yeast & mould, E. coli","As per buyer spec","Agreed"),("Salmonella","Absent in 25 g","Agreed"),PEST],
  hs="0712.20", pack="20–25 kg cartons or bags with double food-grade liners", faq=[]),
 ]
+
+PULSE_PHYS = [("Moisture","≤ 14 % (≤ 12 % for pulses without seed coat / dal)","FSSAI 2.4.6(22)"),("Extraneous matter","≤ 1 % (mineral ≤ 0.25 %, animal origin ≤ 0.10 %)","FSSAI 2.4.6(22)"),
+  ("Seeds with serious defects","≤ 1 %","FSSAI 2.4.6(22)"),("Seeds with slight defects","≤ 7 % (broken ≤ 3 %)","FSSAI 2.4.6(22)"),("Other edible pulses / grains","≤ 2 %","FSSAI 2.4.6(22)"),("Discoloured seeds","≤ 3 %","FSSAI 2.4.6(22)"),("Size / count","As contracted and agreed on sample","Agreed")]
+PULSE_CHEM = [("Uric acid","≤ 100 mg/kg","FSSAI 2.4.6(22)"),("Aflatoxin and heavy metals","Within destination limits","Agreed"),PEST]
+PULSE_NOTE = " India is the world's largest producer of pulses but most are eaten at home, and export rules for some pulses change; we check the current DGFT policy with every quote."
+OIL_NOTE = " Export rules for edible oils (including pack-size conditions for some oils) change from time to time; we check the current DGFT policy with every quote."
+OILPACK = "Consumer bottles, PET jars and tins (private label), or 15 kg tins and drums for bulk"
+
+PULSES = [
+dict(slug="kabuli-chickpeas", name="Kabuli Chickpeas (Chana)", short="Kabuli chickpeas", bot="Cicer arietinum (kabuli type)", img=px(34949284),
+ group="Pulses", finder="", guide="/blog/chickpea-suppliers-india/",
+ intro="Kabuli chickpeas are large, cream-coloured chickpeas grown mainly in Madhya Pradesh, Maharashtra and Karnataka. They are one of India's main pulse exports and are sold by size in millimetres or count per ounce." + PULSE_NOTE,
+ varieties=[("12 mm and above","Extra-bold, premium"),("10–11 mm","Bold, popular export sizes"),("8–9 mm","Medium, value grade"),("Machine-cleaned / sortex","Cleaning level as contracted")],
+ phys=PULSE_PHYS, chem=PULSE_CHEM, hs="0713.20", pack="25 kg or 50 kg PP bags; retail packs on request", faq=[]),
+dict(slug="desi-chickpeas-chana", name="Desi Chickpeas (Kala Chana) & Chana Dal", short="Desi chana", bot="Cicer arietinum (desi type)", img=px(28110905), img_rep=True,
+ group="Pulses", finder="", guide="/blog/chickpea-suppliers-india/",
+ intro="Desi chana is the small, brown chickpea that makes up most of India's chickpea crop, grown mainly in Madhya Pradesh, Maharashtra, Rajasthan and Karnataka. It is sold whole, as split chana dal and as besan (chickpea flour)." + PULSE_NOTE,
+ varieties=[("Whole desi chana","Brown / black types"),("Chana dal","Split and dehusked"),("Besan","Chickpea flour, see the flours page"),("Green chickpeas","Dried green type")],
+ phys=PULSE_PHYS, chem=PULSE_CHEM, hs="0713.20", pack=BAGS, faq=[]),
+dict(slug="masoor-lentils", name="Masoor (Red Lentils): Whole & Split", short="Masoor lentils", bot="Lens culinaris", img=px(34940649),
+ group="Pulses", finder="", guide=None,
+ intro="India grows masoor mainly in Madhya Pradesh, Uttar Pradesh and Bihar and also imports large quantities, so export supply is usually of processed (split, dehusked) masoor dal made in Indian mills." + PULSE_NOTE,
+ varieties=[("Whole masoor (brown)","Small Indian type"),("Masoor dal (red split)","Dehusked, football or split"),("Polished / unpolished","As per buyer")],
+ phys=PULSE_PHYS, chem=PULSE_CHEM, hs="0713.40", pack=BAGS, faq=[]),
+dict(slug="toor-dal-pigeon-peas", name="Toor / Arhar Dal (Pigeon Peas)", short="Toor dal", bot="Cajanus cajan", img=px(34940646), img_rep=True,
+ group="Pulses", finder="", guide=None,
+ intro="Toor (arhar) is grown mainly in Maharashtra, Karnataka, Madhya Pradesh and Gujarat and is India's main dal for everyday cooking. India also imports toor, so exports are mostly milled toor dal for Indian food importers abroad." + PULSE_NOTE,
+ varieties=[("Toor dal, unpolished","Natural finish"),("Toor dal, oily / polished","Light oil coating, declared"),("Whole pigeon peas","For processors")],
+ phys=PULSE_PHYS, chem=PULSE_CHEM, hs="0713.60", pack=BAGS, faq=[]),
+dict(slug="urad-dal-black-gram", name="Urad (Black Gram): Whole, Split & Dal", short="Urad dal", bot="Vigna mungo", img=px(6805060), img_rep=True,
+ group="Pulses", finder="", guide=None,
+ intro="Urad is grown mainly in Madhya Pradesh, Uttar Pradesh, Maharashtra and Andhra Pradesh. It is sold as whole black urad, split urad (chilka) and white dehusked urad dal, used for dal makhani, idli and dosa." + PULSE_NOTE,
+ varieties=[("Whole black urad","For dal makhani"),("Urad chilka (split with skin)","Split"),("Urad dal (white, dehusked)","Whole gota or split")],
+ phys=PULSE_PHYS, chem=PULSE_CHEM, hs="0713.31", pack=BAGS, faq=[]),
+dict(slug="moong-green-gram", name="Moong (Green Gram): Whole, Split & Dal", short="Moong", bot="Vigna radiata", img=px(18358654),
+ group="Pulses", finder="", guide=None,
+ intro="Moong is grown mainly in Rajasthan, Maharashtra, Karnataka and Madhya Pradesh. It is sold as whole green moong, split moong with skin and yellow moong dal, and for sprouting." + PULSE_NOTE,
+ varieties=[("Whole green moong","Bold and medium; sprouting grade"),("Moong chilka","Split with skin"),("Moong dal (yellow)","Dehusked, split or whole")],
+ phys=PULSE_PHYS, chem=PULSE_CHEM, hs="0713.31", pack=BAGS, faq=[]),
+dict(slug="rajma-kidney-beans", name="Rajma (Red Kidney Beans)", short="Rajma", bot="Phaseolus vulgaris", img=px(7717469),
+ group="Pulses", finder="", guide=None,
+ intro="Rajma is grown in Jammu & Kashmir, Himachal Pradesh, Uttarakhand and Maharashtra. Hill-grown types such as Chitra and Jammu rajma are well known, with dark red and light speckled varieties." + PULSE_NOTE,
+ varieties=[("Dark red kidney beans","Most common"),("Chitra (light speckled)","Cooks soft"),("Jammu / hill rajma","Small, premium")],
+ phys=PULSE_PHYS, chem=PULSE_CHEM, hs="0713.33", pack=BAGS, faq=[]),
+]
+OILS = [
+dict(slug="mustard-oil", name="Mustard Oil (Kachi Ghani & Expeller)", short="Mustard oil", bot="Brassica juncea / B. campestris", img=px(11970733), img_rep=True,
+ group="Edible oils", finder="", guide=None,
+ intro="India is a leading producer of mustard oil, pressed mainly in Rajasthan, Uttar Pradesh, Haryana, Madhya Pradesh and West Bengal. Kachi ghani (cold-pressed) oil keeps the natural pungency that South Asian buyers want." + OIL_NOTE,
+ varieties=[("Kachi ghani (cold-pressed)","Strong pungency"),("Expeller-pressed","Filtered"),("Refined solvent-extracted","Neutral, refined")],
+ phys=[("Butyro-refractometer reading at 40 °C","58.0–60.5 (or RI 1.4646–1.4662)","FSSAI 2.2.1(6)"),("Colour and clarity","As contracted","Agreed")],
+ chem=[("Saponification value","168–177","FSSAI 2.2.1(6)"),("Iodine value","96–112","FSSAI 2.2.1(6)"),("Unsaponifiable matter","≤ 1.2 %","FSSAI 2.2.1(6)"),("Acid value","≤ 6.0","FSSAI 2.2.1(6)"),("Allyl isothiocyanate (kachi ghani claim)","≥ 0.20 %","FSSAI 2.2.1(6)"),("Argemone oil test","Negative","FSSAI 2.2.1(6)"),("Hexane (solvent-extracted, refined)","≤ 5.0 ppm","FSSAI 2.2.1(6)")],
+ hs="1514.91 / 1514.99", pack=OILPACK, faq=[]),
+dict(slug="groundnut-oil", name="Groundnut Oil (Filtered & Refined)", short="Groundnut oil", bot="Arachis hypogaea", img=px(12284682), img_rep=True,
+ group="Edible oils", finder="", guide=None,
+ intro="Groundnut oil is pressed mainly in Gujarat, with more from Rajasthan, Andhra Pradesh and Tamil Nadu. It is sold as filtered (expeller or cold-pressed, including wood-pressed) and refined oil." + OIL_NOTE,
+ varieties=[("Filtered / expeller-pressed","Nutty flavour"),("Cold-pressed / wood-pressed (kachi ghani)","Speciality"),("Refined groundnut oil","Neutral")],
+ phys=[("Butyro-refractometer reading at 40 °C","54.0–57.1 (or RI 1.4620–1.4640)","FSSAI 2.2.1(3)"),("Colour and clarity","As contracted","Agreed")],
+ chem=[("Saponification value","188–196","FSSAI 2.2.1(3)"),("Iodine value","85–99","FSSAI 2.2.1(3)"),("Unsaponifiable matter","≤ 1.0 %","FSSAI 2.2.1(3)"),("Acid value","≤ 6.0 (refined oils ≤ 0.6)","FSSAI 2.2.1(3) / 2.2.1(16)"),("Argemone oil test","Negative","FSSAI 2.2.1(3)"),("Aflatoxin","Within destination limits","Agreed")],
+ hs="1508.10 (crude) · 1508.90 (other)", pack=OILPACK, faq=[]),
+dict(slug="sesame-oil", name="Sesame Oil (Til Oil, Gingelly Oil)", short="Sesame oil", bot="Sesamum indicum", img=px(31275834), img_rep=True,
+ group="Edible oils", finder="", guide=None,
+ intro="Sesame (gingelly) oil is pressed in Tamil Nadu, Gujarat, Rajasthan and other states, as cold-pressed (wood-pressed), filtered and refined oil, and as toasted sesame oil for Asian cuisine." + OIL_NOTE,
+ varieties=[("Cold-pressed / wood-pressed","Light, traditional"),("Filtered gingelly oil","South Indian style"),("Refined sesame oil","Neutral"),("Toasted sesame oil","Dark, aromatic")],
+ phys=[("Butyro-refractometer reading at 40 °C","58.0–61.0 (or RI 1.4646–1.4665)","FSSAI 2.2.1(12)"),("Colour and clarity","As contracted","Agreed")],
+ chem=[("Saponification value","188–193","FSSAI 2.2.1(12)"),("Iodine value","103–120","FSSAI 2.2.1(12)"),("Unsaponifiable matter","≤ 1.5 %","FSSAI 2.2.1(12)"),("Acid value","≤ 6.0 (refined oils ≤ 0.6)","FSSAI 2.2.1(12) / 2.2.1(16)"),("Argemone oil test","Negative","FSSAI 2.2.1(12)")],
+ hs="1515.50", pack=OILPACK, faq=[]),
+]
+# insert after rice & grains and after oilseeds
+_i = [x["slug"] for x in AGRI].index("cereal-preparations-flours") + 1
+AGRI[_i:_i] = PULSES
+_j = [x["slug"] for x in AGRI].index("oil-meals") + 1
+AGRI[_j:_j] = OILS
