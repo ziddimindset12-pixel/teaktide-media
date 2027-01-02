@@ -252,7 +252,7 @@ def grid_section(c, items, extra, fmap, old):
     m = re.search(r'<div class="sec-head">.*?</div>', old, re.S)
     head = m.group(0) if m else ""
     head = head.replace("Tap a product name to see its photo.", "Tap a product to see its full specification, grades and packing.").replace("Tap a product to see its photo.", "Tap a product to see its full specification and quality tests.")
-    out = [f'<!-- CATALOG --><section class="block catalog" data-cat="{c["path"].strip("/")}" id="catalogue"><div class="wrap">{GRID_CSS}{head}']
+    out = [f'<!-- CATALOG --><section class="block catalog" data-cat="{ {"/agricultural-products/":"agriculture","/dry-fruits/":"dryfruits"}.get(c["path"], c["path"].strip("/")) }" id="catalogue"><div class="wrap">{GRID_CSS}{head}']
     for g in groups:
         gi = [x for x in items + extra if x["group"] == g]
         out.append(f'<h3 class="pc-group">{E(g)} <span>{len(gi)}</span></h3><ul class="pg-grid">')
