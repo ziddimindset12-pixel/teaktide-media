@@ -66,7 +66,7 @@ dict(slug="black-pepper", name="Black Pepper (Whole & Ground)", short="Black pep
 dict(slug="green-cardamom", name="Green Cardamom (Small Cardamom)", short="Green cardamom", bot="Elettaria cardamomum", img=None,
  group="Major spices", finder="Small (green) cardamom", guide="/blog/cardamom-suppliers-india/",
  intro="Indian green cardamom comes mainly from the hills of Kerala, Tamil Nadu and Karnataka. It is graded by capsule size in millimetres and by colour; bold, deep-green pods fetch the best prices, especially in the Gulf.",
- varieties=[("8 mm and above (extra bold)","Premium size"),("7–8 mm (AGEB type)","Alleppey Green Extra Bold"),("6–7 mm (AGB type)","Alleppey Green Bold"),("Seeds and powder","For food manufacturing")],
+ varieties=[("AGEB – Alleppey Green Extra Bold","7 mm and above; premium Gulf grade"),("AGB – Alleppey Green Bold","6 mm and above; main export grade"),("AGS – Alleppey Green Superior","5 mm and above; value grade"),("8 mm+ / Coorg Green Extra Bold","Largest pods, sold separately"),("Seeds and powder","For food manufacturing")],
  phys=[("Extraneous matter","≤ 1.0 %","FSSAI 2.9.2"),("Empty and malformed capsules","≤ 3.0 % by count","FSSAI 2.9.2"),("Immature and shrivelled capsules","≤ 3.0 %","FSSAI 2.9.2"),("Moisture","≤ 13.0 %","FSSAI 2.9.2"),("Insect-damaged matter","≤ 1.0 %","FSSAI 2.9.2"),("Capsule size and colour","As per grade (mm), agreed on sample","Agreed")],
  chem=[("Total ash","≤ 9.5 %","FSSAI 2.9.2"),("Volatile oil","≥ 3.5 %","FSSAI 2.9.2"),OTA,LEAD_FRUIT,PEST],
  hs="0908.31 (whole) · 0908.32 (crushed or ground)", pack="25 kg or 50 kg bags with inner liner; retail packs on request",

@@ -45,7 +45,11 @@ CATS = {
 def load(cat):
     c = CATS[cat]
     m = __import__(c["mod"])
-    return c, getattr(m, c["var"]), getattr(m, "EXTRA_PAGES", [])
+    from vspec_data import VSPEC
+    items = getattr(m, c["var"]); extra = getattr(m, "EXTRA_PAGES", []) if c["var"] in ("SPICES",) else []
+    for x in items + extra:
+        if x["slug"] in VSPEC: x["vspec"] = VSPEC[x["slug"]]
+    return c, items, extra
 
 def finder():
     return json.load(open(f"{SITE}/assets/finder.json"))
@@ -88,6 +92,7 @@ CSS = """<style>
 .spec th{background:#0c3326;color:#f3e3bf;text-align:left;padding:10px 12px;font-weight:600}
 .spec td{padding:9px 12px;border-bottom:1px solid #eadfca;vertical-align:top}.spec tr:nth-child(even) td{background:#faf6ee}
 .spec td:last-child{color:#6b756f;font-size:.84rem;white-space:nowrap}
+.vs td:first-child{font-weight:600}.vs td:last-child{color:#14231c;font-size:.9rem;white-space:normal}.vs{min-width:560px}
 .spec-note{font-size:.86rem;color:#6b756f;margin:4px 0 18px}
 .vt td:first-child{font-weight:600;width:38%}.vt td:last-child{color:#14231c;font-size:.93rem;white-space:normal}.pd-top:has(> :only-child){grid-template-columns:1fr}
 .rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin:12px 0 8px}
@@ -166,6 +171,10 @@ def page_html(p, c, items, fmap, tpl):
     b.append(f"<p>{E(p['intro'])}</p>")
     b.append(f"<h2>Varieties and grades</h2>" + '<table class="spec vt"><thead><tr><th>Variety / grade</th><th colspan="2">What buyers should know</th></tr></thead><tbody>' +
              "".join(f"<tr><td>{E(a)}</td><td colspan=\"2\">{E(d)}</td></tr>" for a, d in p["varieties"]) + "</tbody></table>")
+    if p.get("vspec"):
+        v = p["vspec"]
+        b.append(f'<h2>{E(v["title"])}</h2><div style="overflow-x:auto"><table class="spec vs"><thead><tr>' + "".join(f"<th>{E(h)}</th>" for h in v["cols"]) + "</tr></thead><tbody>" +
+                 "".join("<tr>" + "".join(f"<td>{E(x)}</td>" for x in r) + "</tr>" for r in v["rows"]) + f'</tbody></table></div><p class="spec-note">{E(v["note"])}</p>')
     b.append(("<h2>Product specification</h2>" if c.get("goods") else "<h2>Physical specification</h2>") + spec_table(p["phys"]))
     b.append(("<h2>Quality tests and compliance</h2>" if c.get("goods") else "<h2>Chemical and safety specification</h2>") + spec_table(p["chem"]))
     b.append(f'<p class="spec-note">{E(c["note"])}</p>')
@@ -236,6 +245,7 @@ def pdf(p, c, fmap, path):
           Paragraph(("Material: " if c.get("goods") else "Botanical name: ") + f"{E(p['bot'])} · HS code: {E(p['hs'])}", N), Spacer(1, 4),
           Paragraph(E(p["intro"]), N),
           Paragraph("Varieties and grades", H2), T(p["varieties"], [60*mm, 118*mm], ("Variety / grade", "Notes")),
+          *( [Paragraph(E(p["vspec"]["title"]), H2), T(p["vspec"]["rows"], [178*mm/len(p["vspec"]["cols"])]*len(p["vspec"]["cols"]), p["vspec"]["cols"]), Paragraph(E(p["vspec"]["note"]), S)] if p.get("vspec") else [] ),
           Paragraph("Product specification" if c.get("goods") else "Physical specification", H2), T(p["phys"], [62*mm, 76*mm, 40*mm], ("Parameter", "Specification", "Reference")),
           Paragraph("Quality tests and compliance" if c.get("goods") else "Chemical and safety specification", H2), T(p["chem"], [62*mm, 76*mm, 40*mm], ("Parameter", "Specification", "Reference")),
           Paragraph("Packing", H2), Paragraph(E(p["pack"]) + ". Container load confirmed in the quote.", N), Spacer(1, 6),
